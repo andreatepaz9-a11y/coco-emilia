@@ -65,7 +65,7 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
           Buscar productos
         </label>
         <input
-          className="h-12 min-w-0 flex-1 border border-input bg-background px-4 text-base"
+          className="h-12 min-w-0 flex-1 rounded-full border border-input bg-background px-6 text-base"
           defaultValue={query}
           id="buscar"
           name="q"
@@ -73,7 +73,7 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
           type="search"
         />
         <button
-          className="h-12 cursor-pointer bg-primary px-6 text-xs font-medium uppercase tracking-[0.12em] text-primary-foreground transition-colors duration-200 hover:bg-primary/90"
+          className="h-12 cursor-pointer rounded-full bg-primary px-6 text-xs font-medium uppercase tracking-[0.12em] text-primary-foreground transition-colors duration-200 hover:bg-primary/90"
           type="submit"
         >
           Buscar
@@ -100,7 +100,7 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
             {categories.map((category) => (
               <li key={category.id}>
                 <Link
-                  className="inline-flex h-11 items-center border border-primary px-5 text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-200 hover:bg-rosa"
+                  className="inline-flex h-11 items-center rounded-full border border-primary px-5 text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-200 hover:bg-rosa"
                   href={categoryHref(category)}
                 >
                   {category.title}

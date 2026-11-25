@@ -17,7 +17,7 @@ export const Revelar: React.FC<{ children: React.ReactNode }> = ({ children }) =
         el.classList.add('visible')
         observer.disconnect()
       },
-      { threshold: 0.1, rootMargin: '0px 0px -5% 0px' },
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     )
     observer.observe(el)
     return () => observer.disconnect()

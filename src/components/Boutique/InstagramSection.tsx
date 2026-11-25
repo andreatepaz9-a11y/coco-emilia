@@ -99,7 +99,7 @@ export const InstagramSection: React.FC = async () => {
             >
               <a
                 aria-label={`${tile.alt}, ver en Instagram (se abre en una pestaña nueva)`}
-                className="group relative block aspect-square overflow-hidden bg-crema"
+                className="group relative block aspect-square overflow-hidden rounded-xl bg-crema"
                 href={tile.href}
                 rel="noopener noreferrer"
                 target="_blank"

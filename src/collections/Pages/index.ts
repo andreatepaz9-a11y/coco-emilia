@@ -8,6 +8,7 @@ import { Content } from '../../blocks/Content/config'
 import { FormBlock } from '../../blocks/Form/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
 import { hero } from '@/heros/config'
+import { camposInicio } from '@/Inicio/campos'
 import { slugField } from 'payload'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
@@ -39,7 +40,7 @@ export const Pages: CollectionConfig<'pages'> = {
   },
   admin: {
     description:
-      'Páginas de la tienda. Solo la página llamada "Home" es el inicio: su pestaña Hero es la portada y el resto se edita en Globales → Inicio e Instagram. Las demás páginas se arman en la pestaña Content.',
+      'Páginas de la tienda. La página "Home" es el inicio: ahí se edita la portada (Hero) y todas las secciones (Secciones). La sección de Instagram se edita en Globales → Instagram. Las demás páginas se arman en la pestaña Content.',
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>
@@ -73,13 +74,7 @@ export const Pages: CollectionConfig<'pages'> = {
         {
           label: 'Secciones',
           admin: { condition: (data) => data?.slug === 'home' },
-          fields: [
-            {
-              name: 'accesoSecciones',
-              type: 'ui',
-              admin: { components: { Field: '@/Inicio/AccesoSecciones#AccesoSecciones' } },
-            },
-          ],
+          fields: camposInicio,
         },
         {
           fields: [

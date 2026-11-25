@@ -38,6 +38,12 @@ export const Categories: CollectionConfig = {
       admin: { description: 'Sin imagen, la tarjeta muestra un bloque de color con el nombre.' },
     },
     {
+      name: 'descripcion',
+      type: 'textarea',
+      label: 'Descripción corta',
+      admin: { description: 'Sale debajo de la foto en el carrusel de colecciones del inicio.' },
+    },
+    {
       name: 'group',
       type: 'select',
       label: 'Grupo',

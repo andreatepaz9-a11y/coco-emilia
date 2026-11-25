@@ -75,7 +75,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   return (
     <article className={cn('group relative', className)}>
-      <div className="relative aspect-[4/5] overflow-hidden bg-crema">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-crema">
         <Image
           alt={imageAlt}
           className={cn(

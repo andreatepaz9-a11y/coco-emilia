@@ -295,3 +295,144 @@ html[data-theme='light'] {
     transition: none;
   }
 }
+
+/* Pantalla de bienvenida con el logo: se cierra sola, sin depender de JavaScript */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--rosa);
+  animation: intro-salir 0.9s cubic-bezier(0.76, 0, 0.24, 1) 4.6s forwards;
+}
+
+.intro-flor {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  z-index: 1;
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  pointer-events: none;
+  animation: intro-flor var(--dur) ease-in var(--delay) both;
+}
+
+@keyframes intro-flor {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14vh, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--sway), 115vh, 0) rotate(var(--giro));
+  }
+}
+
+.intro-contenido {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.intro-camina {
+  animation: intro-camina 2s cubic-bezier(0.25, 0.7, 0.3, 1) 0.3s both;
+}
+
+.intro-muneca {
+  display: block;
+  height: min(50vh, 26rem);
+  width: auto;
+  transform-origin: 50% 100%;
+  animation:
+    intro-paso 0.5s ease-in-out 0.3s 4,
+    intro-aire 2.8s ease-in-out 2.3s infinite alternate;
+}
+
+@keyframes intro-camina {
+  from {
+    transform: translate3d(-75vw, 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Cada paso: pequeño salto con balanceo del cuerpo */
+@keyframes intro-paso {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.6deg) skewX(-1.2deg);
+  }
+  50% {
+    transform: translateY(-0.9rem) rotate(1.6deg) skewX(1.2deg);
+  }
+}
+
+/* Ya quieta, sigue moviéndose suavemente, como el cabello y la ropa con el aire */
+@keyframes intro-aire {
+  from {
+    transform: rotate(-0.8deg) skewX(-1.6deg);
+  }
+  to {
+    transform: rotate(0.8deg) skewX(1.6deg);
+  }
+}
+
+.intro-logo {
+  height: 5.5rem;
+  width: auto;
+  animation: intro-logo 1.2s cubic-bezier(0.65, 0, 0.35, 1) 2.3s both;
+}
+
+html[data-intro='visto'] .intro {
+  display: none;
+}
+
+@keyframes intro-logo {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+    clip-path: inset(0 100% 0 0);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes intro-salir {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    animation: intro-salir 0.01ms 0s forwards;
+  }
+
+  .intro-camina,
+  .intro-muneca,
+  .intro-logo {
+    animation: none;
+  }
+
+  .intro-flor {
+    display: none;
+  }
+}

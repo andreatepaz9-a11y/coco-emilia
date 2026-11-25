@@ -8,6 +8,7 @@ import {
 } from '@payloadcms/richtext-lexical'
 
 import { linkGroup } from '@/fields/linkGroup'
+import { validarEnlace } from '@/utilities/enlaceSeguro'
 import { colorBotonField } from '@/utilities/estiloBoton'
 
 // Los campos de la portada de la tienda solo aplican a la página con slug "home"
@@ -113,6 +114,55 @@ export const hero: Field = {
       },
     }),
     colorBotonField('verde', soloHome),
+    {
+      name: 'slides',
+      type: 'array',
+      label: 'Más portadas (opcionales)',
+      labels: { singular: 'Portada', plural: 'Portadas' },
+      maxRows: 5,
+      admin: {
+        hidden: true,
+        condition: soloHome,
+        initCollapsed: true,
+        description:
+          'Si agregas más portadas, la de arriba y estas cambian solas cada pocos segundos, cada una con su foto, título y botón.',
+      },
+      fields: [
+        { name: 'imagen', type: 'upload', relationTo: 'media', label: 'Foto', required: true },
+        { name: 'etiqueta', type: 'text', label: 'Texto pequeño sobre el título' },
+        {
+          type: 'row',
+          fields: [
+            { name: 'titulo', type: 'text', label: 'Título', required: true, admin: { width: '50%' } },
+            {
+              name: 'tituloCursiva',
+              type: 'text',
+              label: 'Parte en cursiva del título',
+              admin: { width: '50%' },
+            },
+          ],
+        },
+        { name: 'texto', type: 'textarea', label: 'Texto' },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'botonTexto',
+              type: 'text',
+              label: 'Texto del botón',
+              admin: { width: '50%', description: 'Déjalo vacío para no mostrar botón.' },
+            },
+            {
+              name: 'botonEnlace',
+              type: 'text',
+              label: 'Enlace del botón',
+              validate: validarEnlace,
+              admin: { width: '50%', description: 'Ej: #categorias, /ofertas o un enlace de Instagram.' },
+            },
+          ],
+        },
+      ],
+    },
     {
       name: 'media',
       type: 'upload',

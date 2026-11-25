@@ -4,16 +4,23 @@ import { cache } from 'react'
 
 import { enlaceSeguro } from '@/utilities/enlaceSeguro'
 import { inicioDefaults } from '@/Inicio/defaults'
-import type { Inicio } from '@/payload-types'
+import type { Page } from '@/payload-types'
 
 const text = (value: string | null | undefined, fallback: string) =>
   typeof value === 'string' ? value : fallback
 
-export type SeccionInicio = NonNullable<Inicio['secciones']>[number]
+export type SeccionInicio = NonNullable<Page['secciones']>[number]
 
 export const getInicio = cache(async () => {
   const payload = await getPayload({ config: configPromise })
-  const doc = await payload.findGlobal({ slug: 'inicio', depth: 1 })
+  const { docs } = await payload.find({
+    collection: 'pages',
+    depth: 1,
+    limit: 1,
+    pagination: false,
+    where: { slug: { equals: 'home' } },
+  })
+  const doc: Partial<Page> = docs[0] ?? {}
   const d = inicioDefaults
 
   const lista = (doc.secciones ?? []).filter((s) => !!s.blockType)
@@ -31,6 +38,22 @@ export const getInicio = cache(async () => {
       etiqueta: text(doc.colecciones?.etiqueta, d.colecciones.etiqueta),
       titulo: text(doc.colecciones?.titulo, d.colecciones.titulo),
       tituloCursiva: text(doc.colecciones?.tituloCursiva, d.colecciones.tituloCursiva),
+      manual: doc.colecciones?.modo === 'manual',
+      nombresGrupos: {
+        ropa: text(doc.colecciones?.nombreRopa, 'Ropa'),
+        kids: text(doc.colecciones?.nombreKids, 'Kids'),
+        accesorios: text(doc.colecciones?.nombreAccesorios, 'Accesorios'),
+      } as Record<string, string>,
+      tarjetas: (doc.colecciones?.tarjetas ?? []).map((t) => ({
+        id: t.id ?? t.titulo,
+        titulo: t.titulo,
+        etiqueta: t.etiqueta?.trim() || '',
+        texto: t.texto?.trim() || '',
+        grupo: t.grupo?.trim() || 'Colecciones',
+        href: enlaceSeguro(t.enlace, '#'),
+        imagen: t.imagen && typeof t.imagen === 'object' ? t.imagen : null,
+        fondo: t.fondo ?? 'rosa',
+      })),
     },
     novedades: {
       mostrar: doc.novedades?.mostrar ?? d.novedades.mostrar,

@@ -114,13 +114,11 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
-    inicio: Inicio;
     instagram: Instagram;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
-    inicio: InicioSelect<false> | InicioSelect<true>;
     instagram: InstagramSelect<false> | InstagramSelect<true>;
   };
   locale: null;
@@ -158,7 +156,7 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Páginas de la tienda. Solo la página llamada "Home" es el inicio: su pestaña Hero es la portada y el resto se edita en Globales → Inicio e Instagram. Las demás páginas se arman en la pestaña Content.
+ * Páginas de la tienda. La página "Home" es el inicio: ahí se edita la portada (Hero) y todas las secciones (Secciones). La sección de Instagram se edita en Globales → Instagram. Las demás páginas se arman en la pestaña Content.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
@@ -220,8 +218,147 @@ export interface Page {
           id?: string | null;
         }[]
       | null;
-    colorBoton?: ('verde' | 'rosa' | 'borde') | null;
+    colorBoton?: ('verde' | 'rosa' | 'borde' | 'blanco') | null;
+    /**
+     * Si agregas más portadas, la de arriba y estas cambian solas cada pocos segundos, cada una con su foto, título y botón.
+     */
+    slides?:
+      | {
+          imagen: number | Media;
+          etiqueta?: string | null;
+          titulo: string;
+          tituloCursiva?: string | null;
+          texto?: string | null;
+          /**
+           * Déjalo vacío para no mostrar botón.
+           */
+          botonTexto?: string | null;
+          /**
+           * Ej: #categorias, /ofertas o un enlace de Instagram.
+           */
+          botonEnlace?: string | null;
+          id?: string | null;
+        }[]
+      | null;
     media?: (number | null) | Media;
+  };
+  /**
+   * Arrastra para cambiar el orden (la portada siempre va primero). Pulsa "Añadir Sección" para agregar una nueva. Las secciones fijas (Colecciones, Novedades, Historia, Instagram) se editan en las pestañas de abajo; "Texto con foto" se puede añadir las veces que quieras y se edita aquí mismo.
+   */
+  secciones?:
+    | (
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'colecciones';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'novedades';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'historia';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'instagram';
+          }
+        | {
+            etiqueta?: string | null;
+            titulo?: string | null;
+            tituloCursiva?: string | null;
+            texto?: string | null;
+            imagen?: (number | null) | Media;
+            posicionFoto?: ('derecha' | 'izquierda') | null;
+            fondo?: ('rosa' | 'crema' | 'blanco') | null;
+            /**
+             * Déjalo vacío para no mostrar botón.
+             */
+            botonTexto?: string | null;
+            botonEnlace?: string | null;
+            colorBoton?: ('verde' | 'rosa' | 'borde' | 'blanco') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'seccionTexto';
+          }
+      )[]
+    | null;
+  colecciones?: {
+    etiqueta?: string | null;
+    titulo?: string | null;
+    /**
+     * Se escribe después del título, en letra cursiva.
+     */
+    tituloCursiva?: string | null;
+    nombreRopa?: string | null;
+    nombreKids?: string | null;
+    nombreAccesorios?: string | null;
+    /**
+     * Con la primera opción las categorías salen solas en sus pestañas (Ropa, Kids, Accesorios) y las tarjetas de abajo se suman, por ejemplo para una pestaña "Ofertas".
+     */
+    modo?: ('categorias' | 'manual') | null;
+    /**
+     * Se agrupan en pestañas según el campo "Pestaña". Salen en este orden; arrastra para cambiarlo.
+     */
+    tarjetas?:
+      | {
+          titulo: string;
+          /**
+           * Ej: "-20%" u "Oferta". Sale como un sello.
+           */
+          etiqueta?: string | null;
+          texto?: string | null;
+          /**
+           * Nombre de la pestaña donde sale (ej: "Ofertas", o "Kids" para sumarla a esa pestaña). Escríbelo igual en todas las tarjetas del mismo grupo.
+           */
+          grupo?: string | null;
+          /**
+           * Ej: /coleccion/moda, /ofertas o #novedades.
+           */
+          enlace: string;
+          imagen?: (number | null) | Media;
+          fondo?: ('rosa' | 'crema' | 'verde') | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  novedades?: {
+    mostrar?: boolean | null;
+    etiqueta?: string | null;
+    titulo?: string | null;
+    /**
+     * Se escribe después del título, en letra cursiva.
+     */
+    tituloCursiva?: string | null;
+    modo?: ('ultimos' | 'manual') | null;
+    /**
+     * Se muestran los últimos productos que subas.
+     */
+    cantidad?: number | null;
+    /**
+     * Salen en el mismo orden en que los pongas (arrastra para cambiarlo).
+     */
+    productos?: (number | Product)[] | null;
+  };
+  historia?: {
+    mostrar?: boolean | null;
+    etiqueta?: string | null;
+    titulo?: string | null;
+    /**
+     * Se escribe después del título, en letra cursiva.
+     */
+    tituloCursiva?: string | null;
+    texto?: string | null;
+    botonTexto?: string | null;
+    /**
+     * Si lo dejas vacío abre el WhatsApp de la tienda.
+     */
+    botonEnlace?: string | null;
+    colorBoton?: ('verde' | 'rosa' | 'borde' | 'blanco') | null;
   };
   layout?: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[] | null;
   meta?: {
@@ -322,6 +459,7 @@ export interface Media {
     };
     [k: string]: unknown;
   } | null;
+  _objectKey?: string | null;
   folder?: (number | null) | FolderInterface;
   updatedAt: string;
   createdAt: string;
@@ -430,7 +568,11 @@ export interface Category {
    * Sin imagen, la tarjeta muestra un bloque de color con el nombre.
    */
   image?: (number | null) | Media;
-  group?: ('ropa' | 'accesorios') | null;
+  /**
+   * Sale debajo de la foto en el carrusel de colecciones del inicio.
+   */
+  descripcion?: string | null;
+  group?: ('ropa' | 'kids' | 'accesorios') | null;
   /**
    * Más bajo aparece primero dentro de su grupo.
    */
@@ -478,6 +620,59 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  /**
+   * Ej.: Blusa asimétrica
+   */
+  title: string;
+  /**
+   * Las categorías se crean y ordenan en la sección Categorías.
+   */
+  category: number | Category;
+  /**
+   * Una sola línea. Ej.: Anillo con diamante
+   */
+  description?: string | null;
+  price: number;
+  /**
+   * Si lo llenas, se muestra tachado junto al precio.
+   */
+  compareAtPrice?: number | null;
+  /**
+   * Escribe un color y presiona Enter. Usa nombres comunes (rosa, amarillo, café, negro, vino…) para que se vea el circulito de color.
+   */
+  colors?: string[] | null;
+  /**
+   * Escribe una talla y presiona Enter. Ej.: 5, 6, 7 o S, M, L
+   */
+  sizes?: string[] | null;
+  badge?: ('Nuevo' | 'Oferta') | null;
+  /**
+   * La primera es la principal. Marca el color de cada foto para que cambie al elegir ese color; si no lo marcas y tienes tantas fotos como colores, se asume que van en el mismo orden que los colores.
+   */
+  images?:
+    | {
+        image: number | Media;
+        /**
+         * Escribe el mismo nombre que en Colores (ej.: rosa). Al elegir ese color en la tienda, se mostrará esta foto.
+         */
+        color?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -814,59 +1009,6 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "products".
- */
-export interface Product {
-  id: number;
-  /**
-   * Ej.: Blusa asimétrica
-   */
-  title: string;
-  /**
-   * Las categorías se crean y ordenan en la sección Categorías.
-   */
-  category: number | Category;
-  /**
-   * Una sola línea. Ej.: Anillo con diamante
-   */
-  description?: string | null;
-  price: number;
-  /**
-   * Si lo llenas, se muestra tachado junto al precio.
-   */
-  compareAtPrice?: number | null;
-  /**
-   * Escribe un color y presiona Enter. Usa nombres comunes (rosa, amarillo, café, negro, vino…) para que se vea el circulito de color.
-   */
-  colors?: string[] | null;
-  /**
-   * Escribe una talla y presiona Enter. Ej.: 5, 6, 7 o S, M, L
-   */
-  sizes?: string[] | null;
-  badge?: ('Nuevo' | 'Oferta') | null;
-  /**
-   * La primera es la principal. Marca el color de cada foto para que cambie al elegir ese color; si no lo marcas y tienes tantas fotos como colores, se asume que van en el mismo orden que los colores.
-   */
-  images?:
-    | {
-        image: number | Media;
-        /**
-         * Escribe el mismo nombre que en Colores (ej.: rosa). Al elegir ese color en la tienda, se mostrará esta foto.
-         */
-        color?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1172,7 +1314,109 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
             };
         colorBoton?: T;
+        slides?:
+          | T
+          | {
+              imagen?: T;
+              etiqueta?: T;
+              titulo?: T;
+              tituloCursiva?: T;
+              texto?: T;
+              botonTexto?: T;
+              botonEnlace?: T;
+              id?: T;
+            };
         media?: T;
+      };
+  secciones?:
+    | T
+    | {
+        colecciones?:
+          | T
+          | {
+              id?: T;
+              blockName?: T;
+            };
+        novedades?:
+          | T
+          | {
+              id?: T;
+              blockName?: T;
+            };
+        historia?:
+          | T
+          | {
+              id?: T;
+              blockName?: T;
+            };
+        instagram?:
+          | T
+          | {
+              id?: T;
+              blockName?: T;
+            };
+        seccionTexto?:
+          | T
+          | {
+              etiqueta?: T;
+              titulo?: T;
+              tituloCursiva?: T;
+              texto?: T;
+              imagen?: T;
+              posicionFoto?: T;
+              fondo?: T;
+              botonTexto?: T;
+              botonEnlace?: T;
+              colorBoton?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  colecciones?:
+    | T
+    | {
+        etiqueta?: T;
+        titulo?: T;
+        tituloCursiva?: T;
+        nombreRopa?: T;
+        nombreKids?: T;
+        nombreAccesorios?: T;
+        modo?: T;
+        tarjetas?:
+          | T
+          | {
+              titulo?: T;
+              etiqueta?: T;
+              texto?: T;
+              grupo?: T;
+              enlace?: T;
+              imagen?: T;
+              fondo?: T;
+              id?: T;
+            };
+      };
+  novedades?:
+    | T
+    | {
+        mostrar?: T;
+        etiqueta?: T;
+        titulo?: T;
+        tituloCursiva?: T;
+        modo?: T;
+        cantidad?: T;
+        productos?: T;
+      };
+  historia?:
+    | T
+    | {
+        mostrar?: T;
+        etiqueta?: T;
+        titulo?: T;
+        tituloCursiva?: T;
+        texto?: T;
+        botonTexto?: T;
+        botonEnlace?: T;
+        colorBoton?: T;
       };
   layout?:
     | T
@@ -1346,6 +1590,7 @@ export interface ProductsSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
+  _objectKey?: T;
   folder?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1440,6 +1685,7 @@ export interface MediaSelect<T extends boolean = true> {
 export interface CategoriesSelect<T extends boolean = true> {
   title?: T;
   image?: T;
+  descripcion?: T;
   group?: T;
   order?: T;
   generateSlug?: T;
@@ -1814,104 +2060,6 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
- * Secciones de la página de inicio. La portada (foto, texto y botón) se edita en Páginas → Home, las tarjetas en Categorías y la sección de Instagram en Instagram.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "inicio".
- */
-export interface Inicio {
-  id: number;
-  /**
-   * Arrastra para cambiar el orden (la portada siempre va primero). Pulsa "Añadir Sección" para agregar una nueva. Las secciones fijas (Colecciones, Novedades, Historia, Instagram) se editan en las pestañas de abajo; "Texto con foto" se puede añadir las veces que quieras y se edita aquí mismo.
-   */
-  secciones?:
-    | (
-        | {
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'colecciones';
-          }
-        | {
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'novedades';
-          }
-        | {
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'historia';
-          }
-        | {
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'instagram';
-          }
-        | {
-            etiqueta?: string | null;
-            titulo?: string | null;
-            tituloCursiva?: string | null;
-            texto?: string | null;
-            imagen?: (number | null) | Media;
-            posicionFoto?: ('derecha' | 'izquierda') | null;
-            fondo?: ('rosa' | 'crema' | 'blanco') | null;
-            /**
-             * Déjalo vacío para no mostrar botón.
-             */
-            botonTexto?: string | null;
-            botonEnlace?: string | null;
-            colorBoton?: ('verde' | 'rosa' | 'borde') | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'seccionTexto';
-          }
-      )[]
-    | null;
-  colecciones?: {
-    etiqueta?: string | null;
-    titulo?: string | null;
-    /**
-     * Se escribe después del título, en letra cursiva.
-     */
-    tituloCursiva?: string | null;
-  };
-  novedades?: {
-    mostrar?: boolean | null;
-    etiqueta?: string | null;
-    titulo?: string | null;
-    /**
-     * Se escribe después del título, en letra cursiva.
-     */
-    tituloCursiva?: string | null;
-    modo?: ('ultimos' | 'manual') | null;
-    /**
-     * Se muestran los últimos productos que subas.
-     */
-    cantidad?: number | null;
-    /**
-     * Salen en el mismo orden en que los pongas (arrastra para cambiarlo).
-     */
-    productos?: (number | Product)[] | null;
-  };
-  historia?: {
-    mostrar?: boolean | null;
-    etiqueta?: string | null;
-    titulo?: string | null;
-    /**
-     * Se escribe después del título, en letra cursiva.
-     */
-    tituloCursiva?: string | null;
-    texto?: string | null;
-    botonTexto?: string | null;
-    /**
-     * Si lo dejas vacío abre el WhatsApp de la tienda.
-     */
-    botonEnlace?: string | null;
-    colorBoton?: ('verde' | 'rosa' | 'borde') | null;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
  * Sección "Síguenos en Instagram" del inicio: textos, botón y fotos. Si no agregas fotos, se muestran las de las colecciones.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1928,7 +2076,7 @@ export interface Instagram {
    * Si lo dejas vacío abre el perfil de Instagram de la tienda.
    */
   botonEnlace?: string | null;
-  colorBoton?: ('verde' | 'rosa' | 'borde') | null;
+  colorBoton?: ('verde' | 'rosa' | 'borde' | 'blanco') | null;
   /**
    * Hasta 6 fotos. Se muestran en este orden. Con 3 o menos se ven más grandes.
    */
@@ -1986,89 +2134,6 @@ export interface FooterSelect<T extends boolean = true> {
               label?: T;
             };
         id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "inicio_select".
- */
-export interface InicioSelect<T extends boolean = true> {
-  secciones?:
-    | T
-    | {
-        colecciones?:
-          | T
-          | {
-              id?: T;
-              blockName?: T;
-            };
-        novedades?:
-          | T
-          | {
-              id?: T;
-              blockName?: T;
-            };
-        historia?:
-          | T
-          | {
-              id?: T;
-              blockName?: T;
-            };
-        instagram?:
-          | T
-          | {
-              id?: T;
-              blockName?: T;
-            };
-        seccionTexto?:
-          | T
-          | {
-              etiqueta?: T;
-              titulo?: T;
-              tituloCursiva?: T;
-              texto?: T;
-              imagen?: T;
-              posicionFoto?: T;
-              fondo?: T;
-              botonTexto?: T;
-              botonEnlace?: T;
-              colorBoton?: T;
-              id?: T;
-              blockName?: T;
-            };
-      };
-  colecciones?:
-    | T
-    | {
-        etiqueta?: T;
-        titulo?: T;
-        tituloCursiva?: T;
-      };
-  novedades?:
-    | T
-    | {
-        mostrar?: T;
-        etiqueta?: T;
-        titulo?: T;
-        tituloCursiva?: T;
-        modo?: T;
-        cantidad?: T;
-        productos?: T;
-      };
-  historia?:
-    | T
-    | {
-        mostrar?: T;
-        etiqueta?: T;
-        titulo?: T;
-        tituloCursiva?: T;
-        texto?: T;
-        botonTexto?: T;
-        botonEnlace?: T;
-        colorBoton?: T;
       };
   updatedAt?: T;
   createdAt?: T;

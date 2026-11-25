@@ -1,14 +1,14 @@
 import Image from 'next/image'
 import React from 'react'
 
-import type { Inicio } from '@/payload-types'
+import type { Page } from '@/payload-types'
 import { seccionTextoDefaults as d } from '@/Inicio/defaults'
 import { enlaceSeguro } from '@/utilities/enlaceSeguro'
 import { estiloBoton } from '@/utilities/estiloBoton'
 import { getMediaUrl } from '@/utilities/getMediaUrl'
 import { IMAGE_QUALITY } from '@/utilities/imageQuality'
 
-type Datos = Extract<NonNullable<Inicio['secciones']>[number], { blockType: 'seccionTexto' }>
+type Datos = Extract<NonNullable<Page['secciones']>[number], { blockType: 'seccionTexto' }>
 
 const fondos = { rosa: 'bg-rosa', crema: 'bg-crema', blanco: 'bg-background' } as const
 
@@ -52,7 +52,7 @@ export const SeccionTexto: React.FC<{ datos: Datos }> = ({ datos }) => {
           )}
         </div>
         {foto?.url && (
-          <div className={`relative aspect-[4/3] w-full overflow-hidden ${izquierda ? 'md:order-1' : ''}`}>
+          <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-xl ${izquierda ? 'md:order-1' : ''}`}>
             <Image
               alt={foto.alt || ''}
               className="object-cover"

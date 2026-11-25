@@ -1,12 +1,11 @@
-import type { Block, Field, GlobalConfig } from 'payload'
+import type { Block, Field } from 'payload'
 
 import { validarEnlace } from '@/utilities/enlaceSeguro'
 import { colorBotonField } from '@/utilities/estiloBoton'
 
 import { inicioDefaults as d } from './defaults'
-import { revalidateInicio } from './hooks/revalidateInicio'
 import { SeccionTexto } from './SeccionTexto'
-import { ordenPorDefecto, seccionesFijas } from './secciones'
+import { seccionesFijas } from './secciones'
 
 const titulo = (defaults: { titulo: string; tituloCursiva: string }): Field[] => [
   {
@@ -37,23 +36,13 @@ const etiqueta = (defaultValue: string): Field => ({
   defaultValue,
 })
 
-export const Inicio: GlobalConfig = {
-  slug: 'inicio',
-  label: 'Inicio',
-  access: { read: () => true },
-  admin: {
-    description:
-      'Secciones de la página de inicio. La portada (foto, texto y botón) se edita en Páginas → Home, las tarjetas en Categorías y la sección de Instagram en Instagram.',
-  },
-  hooks: { afterChange: [revalidateInicio] },
-  fields: [
+// Campos de la página de inicio: se editan en Páginas → Home → pestaña Secciones
+export const camposInicio: Field[] = [
     {
       name: 'secciones',
       type: 'blocks',
       label: 'Secciones del inicio',
       labels: { singular: 'Sección', plural: 'Secciones' },
-      minRows: 1,
-      defaultValue: ordenPorDefecto.map((blockType) => ({ blockType })),
       admin: {
         initCollapsed: true,
         description:
@@ -82,7 +71,114 @@ export const Inicio: GlobalConfig = {
         {
           name: 'colecciones',
           label: 'Colecciones',
-          fields: [etiqueta(d.colecciones.etiqueta), ...titulo(d.colecciones)],
+          fields: [
+            etiqueta(d.colecciones.etiqueta),
+            ...titulo(d.colecciones),
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'nombreRopa',
+                  type: 'text',
+                  label: 'Nombre de la pestaña de Ropa',
+                  defaultValue: 'Ropa',
+                  admin: { width: '33%' },
+                },
+                {
+                  name: 'nombreKids',
+                  type: 'text',
+                  label: 'Nombre de la pestaña de Kids',
+                  defaultValue: 'Kids',
+                  admin: { width: '33%' },
+                },
+                {
+                  name: 'nombreAccesorios',
+                  type: 'text',
+                  label: 'Nombre de la pestaña de Accesorios',
+                  defaultValue: 'Accesorios',
+                  admin: { width: '33%' },
+                },
+              ],
+            },
+            {
+              name: 'modo',
+              type: 'radio',
+              label: 'Qué tarjetas mostrar',
+              defaultValue: 'categorias',
+              options: [
+                { label: 'Mis Categorías + las tarjetas que yo agregue', value: 'categorias' },
+                { label: 'Solo las tarjetas que yo arme', value: 'manual' },
+              ],
+              admin: {
+                description:
+                  'Con la primera opción las categorías salen solas en sus pestañas (Ropa, Kids, Accesorios) y las tarjetas de abajo se suman, por ejemplo para una pestaña "Ofertas".',
+              },
+            },
+            {
+              name: 'tarjetas',
+              type: 'array',
+              label: 'Tarjetas',
+              labels: { singular: 'Tarjeta', plural: 'Tarjetas' },
+              maxRows: 16,
+              admin: {
+                initCollapsed: true,
+                description:
+                  'Se agrupan en pestañas según el campo "Pestaña". Salen en este orden; arrastra para cambiarlo.',
+                components: { RowLabel: '@/Inicio/TarjetaRowLabel#TarjetaRowLabel' },
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'titulo', type: 'text', label: 'Título', required: true, admin: { width: '50%' } },
+                    {
+                      name: 'etiqueta',
+                      type: 'text',
+                      label: 'Etiqueta (opcional)',
+                      admin: { width: '50%', description: 'Ej: "-20%" u "Oferta". Sale como un sello.' },
+                    },
+                  ],
+                },
+                { name: 'texto', type: 'textarea', label: 'Texto corto (opcional)' },
+                {
+                  name: 'grupo',
+                  type: 'text',
+                  label: 'Pestaña',
+                  defaultValue: 'Colecciones',
+                  admin: {
+                    description:
+                      'Nombre de la pestaña donde sale (ej: "Ofertas", o "Kids" para sumarla a esa pestaña). Escríbelo igual en todas las tarjetas del mismo grupo.',
+                  },
+                },
+                {
+                  name: 'enlace',
+                  type: 'text',
+                  label: 'A dónde lleva',
+                  required: true,
+                  validate: validarEnlace,
+                  admin: { description: 'Ej: /coleccion/moda, /ofertas o #novedades.' },
+                },
+                { name: 'imagen', type: 'upload', relationTo: 'media', label: 'Foto (opcional)' },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'fondo',
+                      type: 'select',
+                      label: 'Color si no hay foto',
+                      defaultValue: 'rosa',
+                      options: [
+                        { label: 'Rosa', value: 'rosa' },
+                        { label: 'Crema', value: 'crema' },
+                        { label: 'Verde', value: 'verde' },
+                      ],
+                      admin: { width: '100%' },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
         {
           name: 'novedades',
@@ -178,5 +274,4 @@ export const Inicio: GlobalConfig = {
         },
       ],
     },
-  ],
-}
+]

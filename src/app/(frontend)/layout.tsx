@@ -6,6 +6,7 @@ import { Bodoni_Moda, Jost } from 'next/font/google'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
+import { Intro, IntroScript } from '@/components/Intro'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
 import { Providers } from '@/providers'
@@ -31,10 +32,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html className={cn(jost.variable, bodoni.variable, GeistMono.variable)} lang="es-GT" suppressHydrationWarning>
       <head>
         <InitTheme />
+        <IntroScript />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
       </head>
       <body suppressHydrationWarning>
+        <Intro />
         <Providers>
           <AdminBar
             adminBarProps={{

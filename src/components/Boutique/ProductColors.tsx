@@ -126,7 +126,7 @@ const Thumbnails: React.FC<{
                 aria-current={isActive}
                 aria-label={`Ver foto ${i + 1}${photo.color ? `, color ${photo.color}` : ''}`}
                 className={cn(
-                  'relative block h-[70px] w-14 cursor-pointer overflow-hidden border-2 bg-crema transition-colors duration-200 focus-visible:outline-offset-[-2px] sm:h-20 sm:w-16',
+                  'relative block h-[70px] w-14 cursor-pointer overflow-hidden rounded-md border-2 bg-crema transition-colors duration-200 focus-visible:outline-offset-[-2px] sm:h-20 sm:w-16',
                   isActive ? 'border-verde' : 'border-transparent hover:border-verde/40',
                 )}
                 onClick={() => onPick(photo.url)}
@@ -182,7 +182,7 @@ export const ColorGallery: React.FC<{ photos: ProductPhoto[] }> = ({ photos }) =
 
   return (
     <div>
-      <div className="relative aspect-[4/5] overflow-hidden bg-crema">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-crema">
         <Image
           alt={active.alt}
           className="object-cover"

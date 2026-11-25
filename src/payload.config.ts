@@ -15,7 +15,6 @@ import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
 import { Instagram } from './Instagram/config'
-import { Inicio } from './Inicio/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
@@ -80,6 +79,8 @@ export default buildConfig({
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,
   db: sqliteAdapter({
+    // DB_PUSH=0 evita que Payload sincronice el esquema solo (scripts contra la nube)
+    push: process.env.DB_PUSH === '0' ? false : undefined,
     client: {
       // En local: archivo SQLite (DATABASE_URL). En Vercel: Turso, que define estas dos variables.
       url: useRemoteData
@@ -92,7 +93,7 @@ export default buildConfig({
   }),
   collections: [Pages, Posts, Products, Media, Categories, Users],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer, Inicio, Instagram],
+  globals: [Header, Footer, Instagram],
   plugins: [
     ...plugins,
     // En Vercel el disco es de solo lectura: las fotos se guardan en Vercel Blob.

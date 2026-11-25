@@ -31,10 +31,20 @@ export const HomeHero: React.FC<{ hero?: Page['hero'] | null }> = ({ hero }) => 
           {etiqueta && (
             <p className="entrada mb-6 text-xs font-medium uppercase tracking-[0.2em]">{etiqueta}</p>
           )}
-          <h1 style={{ '--retraso': '0.1s' } as React.CSSProperties} className="entrada font-serif text-5xl leading-[1.05] md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl">
+          <h1
+            className="entrada font-serif text-5xl leading-[1.05] md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl"
+            style={{ '--retraso': '0.1s' } as React.CSSProperties}
+          >
             {titulo} <em className="italic">{tituloCursiva}</em>
           </h1>
-          {texto && <p style={{ '--retraso': '0.25s' } as React.CSSProperties} className="entrada mt-6 max-w-lg text-base leading-relaxed md:text-lg">{texto}</p>}
+          {texto && (
+            <p
+              className="entrada mt-6 max-w-lg text-base leading-relaxed md:text-lg"
+              style={{ '--retraso': '0.25s' } as React.CSSProperties}
+            >
+              {texto}
+            </p>
+          )}
           {boton && (
             <CMSLink
               {...boton}

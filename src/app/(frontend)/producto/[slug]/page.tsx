@@ -134,7 +134,7 @@ export default async function Page({ params: paramsPromise }: Args) {
             )}
 
             <a
-              className="mt-10 inline-flex h-12 w-full items-center justify-center bg-primary px-8 text-xs font-medium uppercase tracking-[0.12em] text-primary-foreground transition-colors duration-200 hover:bg-primary/90 md:w-auto"
+              className="mt-10 inline-flex h-12 w-full items-center justify-center rounded-full bg-primary px-8 text-xs font-medium uppercase tracking-[0.12em] text-primary-foreground transition-colors duration-200 hover:bg-primary/90 md:w-auto"
               href={INSTAGRAM_URL}
               rel="noopener noreferrer"
               target="_blank"
