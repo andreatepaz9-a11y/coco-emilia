@@ -29,13 +29,6 @@ type NavCategory = {
 const navLinkClass =
   'relative py-2 text-xs font-medium uppercase tracking-[0.14em] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 motion-reduce:after:transition-none'
 
-// En computadora el aviso va debajo del nombre, sin ensanchar el menú
-const Pronto = () => (
-  <span className="absolute left-1/2 top-full -mt-1.5 -translate-x-1/2 whitespace-nowrap text-[0.5625rem] font-normal normal-case tracking-normal text-muted-foreground">
-    Próximamente
-  </span>
-)
-
 const iconButtonClass =
   'flex size-11 items-center justify-center rounded-full transition-colors duration-200 hover:bg-rosa hover:text-verde'
 
@@ -162,7 +155,6 @@ export const HeaderClient: React.FC<{
               {leftLinks.map((category) => (
                 <Link className={navLinkClass} href={category.href} key={category.id}>
                   {category.title}
-                  {category.proximamente && <Pronto />}
                 </Link>
               ))}
             </nav>
@@ -179,7 +171,6 @@ export const HeaderClient: React.FC<{
               {rightLinks.map((category) => (
                 <Link className={navLinkClass} href={category.href} key={category.id}>
                   {category.title}
-                  {category.proximamente && <Pronto />}
                 </Link>
               ))}
             </nav>
