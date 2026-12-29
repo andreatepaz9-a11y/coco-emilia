@@ -12,6 +12,7 @@ export const Instagram: GlobalConfig = {
     read: () => true,
   },
   admin: {
+    group: 'Diseño del sitio',
     description:
       'Sección "Síguenos en Instagram" del inicio: textos, botón y fotos. Si no agregas fotos, se muestran las de las colecciones.',
   },

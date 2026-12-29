@@ -13,6 +13,7 @@ export const Users: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: 'Configuración',
     defaultColumns: ['name', 'email'],
     useAsTitle: 'name',
   },
@@ -21,6 +22,7 @@ export const Users: CollectionConfig = {
     {
       name: 'name',
       type: 'text',
+      label: 'Nombre',
     },
   ],
   timestamps: true,

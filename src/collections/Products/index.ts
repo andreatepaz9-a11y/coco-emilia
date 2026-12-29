@@ -17,6 +17,7 @@ export const Products: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: 'Tienda',
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'price', 'updatedAt'],
   },

@@ -26,9 +26,11 @@ const iconButtonClass =
   'flex size-11 items-center justify-center rounded-full transition-colors duration-200 hover:bg-rosa hover:text-verde'
 
 export const HeaderClient: React.FC<{
+  aviso: string | null
+  mostrarInstagram: boolean
   categories: NavCategory[]
   paginas: { href: string; id: number; title: string }[]
-}> = ({ categories, paginas }) => {
+}> = ({ aviso, mostrarInstagram, categories, paginas }) => {
   // Mitad de las colecciones a la izquierda del logo y el resto a la derecha
   const half = Math.ceil(categories.length / 2)
   const leftLinks = categories.slice(0, half)
@@ -91,19 +93,21 @@ export const HeaderClient: React.FC<{
 
   return (
     <>
-      <div className="bg-verde text-white">
-        <p className="container py-2 text-center text-[0.6875rem] font-medium uppercase tracking-[0.18em]">
-          Síguenos en Instagram{' '}
-          <a
-            className="underline underline-offset-4 hover:no-underline"
-            href={INSTAGRAM_URL}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            @{INSTAGRAM_HANDLE}
-          </a>
-        </p>
-      </div>
+      {aviso && (
+        <div className="bg-verde text-white">
+          <p className="container py-2 text-center text-[0.6875rem] font-medium uppercase tracking-[0.18em]">
+            {aviso}{' '}
+            <a
+              className="underline underline-offset-4 hover:no-underline"
+              href={INSTAGRAM_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              @{INSTAGRAM_HANDLE}
+            </a>
+          </p>
+        </div>
+      )}
 
       <header
         className={`sticky top-0 z-30 border-b border-border transition-colors duration-300 motion-reduce:transition-none ${
@@ -154,15 +158,17 @@ export const HeaderClient: React.FC<{
                 </Link>
               ))}
             </nav>
-            <a
-              aria-label={`Instagram @${INSTAGRAM_HANDLE} (se abre en una pestaña nueva)`}
-              className={`${iconButtonClass} hidden sm:flex`}
-              href={INSTAGRAM_URL}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <Instagram aria-hidden="true" className="size-5" />
-            </a>
+            {mostrarInstagram && (
+              <a
+                aria-label={`Instagram @${INSTAGRAM_HANDLE} (se abre en una pestaña nueva)`}
+                className={`${iconButtonClass} hidden sm:flex`}
+                href={INSTAGRAM_URL}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <Instagram aria-hidden="true" className="size-5" />
+              </a>
+            )}
             <Link aria-label="Buscar" className={`${iconButtonClass} -mr-3`} href="/search">
               <SearchIcon aria-hidden="true" className="size-5" />
             </Link>
@@ -214,18 +220,20 @@ export const HeaderClient: React.FC<{
                   <span className="sr-only"> por WhatsApp (se abre en una pestaña nueva)</span>
                 </a>
               </li>
-              <li>
-                <a
-                  className="flex min-h-12 items-center gap-2 text-xs font-medium uppercase tracking-[0.14em]"
-                  href={INSTAGRAM_URL}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <Instagram aria-hidden="true" className="size-4" />
-                  Instagram
-                  <span className="sr-only">(se abre en una pestaña nueva)</span>
-                </a>
-              </li>
+              {mostrarInstagram && (
+                <li>
+                  <a
+                    className="flex min-h-12 items-center gap-2 text-xs font-medium uppercase tracking-[0.14em]"
+                    href={INSTAGRAM_URL}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <Instagram aria-hidden="true" className="size-4" />
+                    Instagram
+                    <span className="sr-only">(se abre en una pestaña nueva)</span>
+                  </a>
+                </li>
+              )}
             </ul>
           </nav>
         )}

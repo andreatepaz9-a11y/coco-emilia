@@ -49,6 +49,7 @@ export const Posts: CollectionConfig<'posts'> = {
     },
   },
   admin: {
+    group: 'Contenido',
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>
@@ -70,6 +71,7 @@ export const Posts: CollectionConfig<'posts'> = {
     {
       name: 'title',
       type: 'text',
+      label: 'Título',
       required: true,
     },
     {
@@ -79,6 +81,7 @@ export const Posts: CollectionConfig<'posts'> = {
           fields: [
             {
               name: 'heroImage',
+              label: 'Foto principal',
               type: 'upload',
               relationTo: 'media',
             },
@@ -101,12 +104,13 @@ export const Posts: CollectionConfig<'posts'> = {
               required: true,
             },
           ],
-          label: 'Content',
+          label: 'Contenido',
         },
         {
           fields: [
             {
               name: 'relatedPosts',
+              label: 'Publicaciones relacionadas',
               type: 'relationship',
               admin: {
                 position: 'sidebar',
@@ -123,6 +127,7 @@ export const Posts: CollectionConfig<'posts'> = {
             },
             {
               name: 'categories',
+              label: 'Categorías',
               type: 'relationship',
               admin: {
                 position: 'sidebar',
@@ -131,11 +136,11 @@ export const Posts: CollectionConfig<'posts'> = {
               relationTo: 'categories',
             },
           ],
-          label: 'Meta',
+          label: 'Relacionados',
         },
         {
           name: 'meta',
-          label: 'SEO',
+          label: 'Buscadores (Google)',
           fields: [
             OverviewField({
               titlePath: 'meta.title',
@@ -165,6 +170,7 @@ export const Posts: CollectionConfig<'posts'> = {
     {
       name: 'publishedAt',
       type: 'date',
+      label: 'Fecha de publicación',
       admin: {
         date: {
           pickerAppearance: 'dayAndTime',
@@ -184,6 +190,7 @@ export const Posts: CollectionConfig<'posts'> = {
     },
     {
       name: 'authors',
+      label: 'Autoras',
       type: 'relationship',
       admin: {
         position: 'sidebar',

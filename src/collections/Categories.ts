@@ -16,6 +16,7 @@ export const Categories: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: 'Tienda',
     useAsTitle: 'title',
     defaultColumns: ['title', 'group', 'order', 'slug'],
   },

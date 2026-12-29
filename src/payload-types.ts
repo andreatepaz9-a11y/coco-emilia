@@ -67,11 +67,11 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    pages: Page;
-    posts: Post;
     products: Product;
-    media: Media;
     categories: Category;
+    pages: Page;
+    media: Media;
+    posts: Post;
     users: User;
     redirects: Redirect;
     forms: Form;
@@ -90,11 +90,11 @@ export interface Config {
     };
   };
   collectionsSelect: {
-    pages: PagesSelect<false> | PagesSelect<true>;
-    posts: PostsSelect<false> | PostsSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
@@ -156,7 +156,216 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Páginas de la tienda. La página "Home" es el inicio: ahí se edita la portada (Hero) y todas las secciones (Secciones). La sección de Instagram se edita en Globales → Instagram. Las demás páginas se arman en la pestaña Content.
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  /**
+   * Ej.: Blusa asimétrica
+   */
+  title: string;
+  /**
+   * Las categorías se crean y ordenan en la sección Categorías.
+   */
+  category: number | Category;
+  /**
+   * Una sola línea. Ej.: Anillo con diamante
+   */
+  description?: string | null;
+  price: number;
+  /**
+   * Si lo llenas, se muestra tachado junto al precio.
+   */
+  compareAtPrice?: number | null;
+  /**
+   * Escribe un color y presiona Enter. Usa nombres comunes (rosa, amarillo, café, negro, vino…) para que se vea el circulito de color.
+   */
+  colors?: string[] | null;
+  /**
+   * Escribe una talla y presiona Enter. Ej.: 5, 6, 7 o S, M, L
+   */
+  sizes?: string[] | null;
+  badge?: ('Nuevo' | 'Oferta') | null;
+  /**
+   * La primera es la principal. Marca el color de cada foto para que cambie al elegir ese color; si no lo marcas y tienes tantas fotos como colores, se asume que van en el mismo orden que los colores.
+   */
+  images?:
+    | {
+        image: number | Media;
+        /**
+         * Escribe el mismo nombre que en Colores (ej.: rosa). Al elegir ese color en la tienda, se mostrará esta foto.
+         */
+        color?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  title: string;
+  /**
+   * Sin imagen, la tarjeta muestra un bloque de color con el nombre.
+   */
+  image?: (number | null) | Media;
+  /**
+   * Sale debajo de la foto en el carrusel de colecciones del inicio.
+   */
+  descripcion?: string | null;
+  group?: ('ropa' | 'kids' | 'accesorios') | null;
+  /**
+   * Más bajo aparece primero dentro de su grupo.
+   */
+  order?: number | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  parent?: (number | null) | Category;
+  breadcrumbs?:
+    | {
+        doc?: (number | null) | Category;
+        url?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt?: string | null;
+  caption?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  folder?: (number | null) | FolderInterface;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    square?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    small?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    medium?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    large?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    xlarge?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    og?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-folders".
+ */
+export interface FolderInterface {
+  id: number;
+  name: string;
+  folder?: (number | null) | FolderInterface;
+  documentsAndFolders?: {
+    docs?: (
+      | {
+          relationTo?: 'payload-folders';
+          value: number | FolderInterface;
+        }
+      | {
+          relationTo?: 'media';
+          value: number | Media;
+        }
+    )[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  folderType?: 'media'[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Páginas de la tienda. La página "Home" es el inicio: ahí se edita la portada (Hero) y todas las secciones (Secciones). La sección de Instagram se edita en Diseño del sitio → Instagram. Las demás páginas se arman en la pestaña Contenido.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
@@ -192,7 +401,7 @@ export interface Page {
       [k: string]: unknown;
     } | null;
     /**
-     * Pulsa "Añadir Botón" y escribe el nombre en Label y a dónde lleva en Internal link o Custom URL. El estilo del botón no se cambia desde aquí.
+     * Pulsa "Añadir Botón" y escribe el nombre en "Texto del enlace" y elige a dónde lleva. El estilo del botón no se cambia desde aquí.
      */
     links?:
       | {
@@ -211,7 +420,7 @@ export interface Page {
             url?: string | null;
             label: string;
             /**
-             * Choose how the link should be rendered.
+             * Cómo se ve el enlace.
              */
             appearance?: ('default' | 'outline') | null;
           };
@@ -539,162 +748,6 @@ export interface Post {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt?: string | null;
-  caption?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  folder?: (number | null) | FolderInterface;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    thumbnail?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    square?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    small?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    medium?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    large?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    xlarge?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    og?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "payload-folders".
- */
-export interface FolderInterface {
-  id: number;
-  name: string;
-  folder?: (number | null) | FolderInterface;
-  documentsAndFolders?: {
-    docs?: (
-      | {
-          relationTo?: 'payload-folders';
-          value: number | FolderInterface;
-        }
-      | {
-          relationTo?: 'media';
-          value: number | Media;
-        }
-    )[];
-    hasNextPage?: boolean;
-    totalDocs?: number;
-  };
-  folderType?: 'media'[] | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
- */
-export interface Category {
-  id: number;
-  title: string;
-  /**
-   * Sin imagen, la tarjeta muestra un bloque de color con el nombre.
-   */
-  image?: (number | null) | Media;
-  /**
-   * Sale debajo de la foto en el carrusel de colecciones del inicio.
-   */
-  descripcion?: string | null;
-  group?: ('ropa' | 'kids' | 'accesorios') | null;
-  /**
-   * Más bajo aparece primero dentro de su grupo.
-   */
-  order?: number | null;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  parent?: (number | null) | Category;
-  breadcrumbs?:
-    | {
-        doc?: (number | null) | Category;
-        url?: string | null;
-        label?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -719,59 +772,6 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "products".
- */
-export interface Product {
-  id: number;
-  /**
-   * Ej.: Blusa asimétrica
-   */
-  title: string;
-  /**
-   * Las categorías se crean y ordenan en la sección Categorías.
-   */
-  category: number | Category;
-  /**
-   * Una sola línea. Ej.: Anillo con diamante
-   */
-  description?: string | null;
-  price: number;
-  /**
-   * Si lo llenas, se muestra tachado junto al precio.
-   */
-  compareAtPrice?: number | null;
-  /**
-   * Escribe un color y presiona Enter. Usa nombres comunes (rosa, amarillo, café, negro, vino…) para que se vea el circulito de color.
-   */
-  colors?: string[] | null;
-  /**
-   * Escribe una talla y presiona Enter. Ej.: 5, 6, 7 o S, M, L
-   */
-  sizes?: string[] | null;
-  badge?: ('Nuevo' | 'Oferta') | null;
-  /**
-   * La primera es la principal. Marca el color de cada foto para que cambie al elegir ese color; si no lo marcas y tienes tantas fotos como colores, se asume que van en el mismo orden que los colores.
-   */
-  images?:
-    | {
-        image: number | Media;
-        /**
-         * Escribe el mismo nombre que en Colores (ej.: rosa). Al elegir ese color en la tienda, se mostrará esta foto.
-         */
-        color?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -810,7 +810,7 @@ export interface CallToActionBlock {
           url?: string | null;
           label: string;
           /**
-           * Choose how the link should be rendered.
+           * Cómo se ve el enlace.
            */
           appearance?: ('default' | 'outline') | null;
         };
@@ -860,7 +860,7 @@ export interface ContentBlock {
           url?: string | null;
           label: string;
           /**
-           * Choose how the link should be rendered.
+           * Cómo se ve el enlace.
            */
           appearance?: ('default' | 'outline') | null;
         };
@@ -1113,7 +1113,7 @@ export interface Form {
 export interface Redirect {
   id: number;
   /**
-   * You will need to rebuild the website when changing this field.
+   * Después de cambiar este campo hay que volver a publicar la página.
    */
   from: string;
   to?: {
@@ -1297,24 +1297,24 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'pages';
-        value: number | Page;
-      } | null)
-    | ({
-        relationTo: 'posts';
-        value: number | Post;
-      } | null)
-    | ({
         relationTo: 'products';
         value: number | Product;
+      } | null)
+    | ({
+        relationTo: 'categories';
+        value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
     | ({
-        relationTo: 'categories';
-        value: number | Category;
+        relationTo: 'posts';
+        value: number | Post;
       } | null)
     | ({
         relationTo: 'users';
@@ -1381,6 +1381,55 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  description?: T;
+  price?: T;
+  compareAtPrice?: T;
+  colors?: T;
+  sizes?: T;
+  badge?: T;
+  images?:
+    | T
+    | {
+        image?: T;
+        color?: T;
+        id?: T;
+      };
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories_select".
+ */
+export interface CategoriesSelect<T extends boolean = true> {
+  title?: T;
+  image?: T;
+  descripcion?: T;
+  group?: T;
+  order?: T;
+  generateSlug?: T;
+  slug?: T;
+  parent?: T;
+  breadcrumbs?:
+    | T
+    | {
+        doc?: T;
+        url?: T;
+        label?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1705,62 +1754,6 @@ export interface FormBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts_select".
- */
-export interface PostsSelect<T extends boolean = true> {
-  title?: T;
-  heroImage?: T;
-  content?: T;
-  relatedPosts?: T;
-  categories?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        image?: T;
-        description?: T;
-      };
-  publishedAt?: T;
-  authors?: T;
-  populatedAuthors?:
-    | T
-    | {
-        id?: T;
-        name?: T;
-      };
-  generateSlug?: T;
-  slug?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "products_select".
- */
-export interface ProductsSelect<T extends boolean = true> {
-  title?: T;
-  category?: T;
-  description?: T;
-  price?: T;
-  compareAtPrice?: T;
-  colors?: T;
-  sizes?: T;
-  badge?: T;
-  images?:
-    | T
-    | {
-        image?: T;
-        color?: T;
-        id?: T;
-      };
-  generateSlug?: T;
-  slug?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -1855,27 +1848,34 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories_select".
+ * via the `definition` "posts_select".
  */
-export interface CategoriesSelect<T extends boolean = true> {
+export interface PostsSelect<T extends boolean = true> {
   title?: T;
-  image?: T;
-  descripcion?: T;
-  group?: T;
-  order?: T;
-  generateSlug?: T;
-  slug?: T;
-  parent?: T;
-  breadcrumbs?:
+  heroImage?: T;
+  content?: T;
+  relatedPosts?: T;
+  categories?: T;
+  meta?:
     | T
     | {
-        doc?: T;
-        url?: T;
-        label?: T;
-        id?: T;
+        title?: T;
+        image?: T;
+        description?: T;
       };
+  publishedAt?: T;
+  authors?: T;
+  populatedAuthors?:
+    | T
+    | {
+        id?: T;
+        name?: T;
+      };
+  generateSlug?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2177,11 +2177,16 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Aviso de arriba e icono de Instagram. Las colecciones del menú salen de Tienda → Categorías, en el orden que les pongas.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
  */
 export interface Header {
   id: number;
+  mostrarAviso?: boolean | null;
+  avisoTexto?: string | null;
+  mostrarInstagram?: boolean | null;
   navItems?:
     | {
         link: {
@@ -2206,11 +2211,17 @@ export interface Header {
   createdAt?: string | null;
 }
 /**
+ * Frase, enlaces y texto final del pie. Para agregar una página aquí, marca "Mostrar en el menú" en esa página.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "footer".
  */
 export interface Footer {
   id: number;
+  frase?: string | null;
+  mostrarInstagram?: boolean | null;
+  textoContacto?: string | null;
+  textoFinal?: string | null;
   navItems?:
     | {
         link: {
@@ -2273,6 +2284,9 @@ export interface Instagram {
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
+  mostrarAviso?: T;
+  avisoTexto?: T;
+  mostrarInstagram?: T;
   navItems?:
     | T
     | {
@@ -2296,6 +2310,10 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
+  frase?: T;
+  mostrarInstagram?: T;
+  textoContacto?: T;
+  textoFinal?: T;
   navItems?:
     | T
     | {

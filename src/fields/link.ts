@@ -7,11 +7,11 @@ export type LinkAppearances = 'default' | 'outline'
 
 export const appearanceOptions: Record<LinkAppearances, { label: string; value: string }> = {
   default: {
-    label: 'Default',
+    label: 'Botón relleno',
     value: 'default',
   },
   outline: {
-    label: 'Outline',
+    label: 'Botón con borde',
     value: 'outline',
   },
 }
@@ -36,6 +36,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
           {
             name: 'type',
             type: 'radio',
+            label: 'Tipo de enlace',
             admin: {
               layout: 'horizontal',
               width: '50%',
@@ -43,11 +44,11 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
             defaultValue: 'reference',
             options: [
               {
-                label: 'Internal link',
+                label: 'Página de la tienda',
                 value: 'reference',
               },
               {
-                label: 'Custom URL',
+                label: 'Otro enlace',
                 value: 'custom',
               },
             ],
@@ -61,7 +62,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
               },
               width: '50%',
             },
-            label: 'Open in new tab',
+            label: 'Abrir en pestaña nueva',
           },
         ],
       },
@@ -75,7 +76,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
       admin: {
         condition: (_, siblingData) => siblingData?.type === 'reference',
       },
-      label: 'Document to link to',
+      label: 'Elige la página',
       relationTo: ['pages', 'posts'],
       required: true,
     },
@@ -85,7 +86,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
       admin: {
         condition: (_, siblingData) => siblingData?.type === 'custom',
       },
-      label: 'Custom URL',
+      label: 'Dirección del enlace',
       required: true,
       validate: (value: string | null | undefined) =>
         value?.trim() ? validarEnlace(value) : 'Escribe un enlace',
@@ -111,7 +112,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
           admin: {
             width: '50%',
           },
-          label: 'Label',
+          label: 'Texto del enlace',
           required: true,
         },
       ],
@@ -130,8 +131,9 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
     linkResult.fields.push({
       name: 'appearance',
       type: 'select',
+      label: 'Estilo',
       admin: {
-        description: 'Choose how the link should be rendered.',
+        description: 'Cómo se ve el enlace.',
       },
       defaultValue: 'default',
       options: appearanceOptionsToUse,

@@ -27,6 +27,8 @@ export const plugins: Plugin[] = [
   redirectsPlugin({
     collections: ['pages', 'posts'],
     overrides: {
+      labels: { singular: 'Redirección', plural: 'Redirecciones' },
+      admin: { group: 'Configuración' },
       // @ts-expect-error - This is a valid override, mapped fields don't resolve to the same type
       fields: ({ defaultFields }) => {
         return defaultFields.map((field) => {
@@ -34,7 +36,7 @@ export const plugins: Plugin[] = [
             return {
               ...field,
               admin: {
-                description: 'You will need to rebuild the website when changing this field.',
+                description: 'Después de cambiar este campo hay que volver a publicar la página.',
               },
             }
           }
@@ -58,7 +60,13 @@ export const plugins: Plugin[] = [
     fields: {
       payment: false,
     },
+    formSubmissionOverrides: {
+      labels: { singular: 'Mensaje recibido', plural: 'Mensajes recibidos' },
+      admin: { group: 'Configuración' },
+    },
     formOverrides: {
+      labels: { singular: 'Formulario', plural: 'Formularios' },
+      admin: { group: 'Configuración' },
       fields: ({ defaultFields }) => {
         return defaultFields.map((field) => {
           if ('name' in field && field.name === 'confirmationMessage') {
@@ -84,6 +92,8 @@ export const plugins: Plugin[] = [
     collections: ['posts'],
     beforeSync: beforeSyncWithSearch,
     searchOverrides: {
+      // Índice interno del buscador: no hay nada que editar a mano
+      admin: { group: false },
       fields: ({ defaultFields }) => {
         return [...defaultFields, ...searchFields]
       },

@@ -39,8 +39,9 @@ export const Pages: CollectionConfig<'pages'> = {
     slug: true,
   },
   admin: {
+    group: 'Contenido',
     description:
-      'Páginas de la tienda. La página "Home" es el inicio: ahí se edita la portada (Hero) y todas las secciones (Secciones). La sección de Instagram se edita en Globales → Instagram. Las demás páginas se arman en la pestaña Content.',
+      'Páginas de la tienda. La página "Home" es el inicio: ahí se edita la portada (Hero) y todas las secciones (Secciones). La sección de Instagram se edita en Diseño del sitio → Instagram. Las demás páginas se arman en la pestaña Contenido.',
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>
@@ -62,6 +63,7 @@ export const Pages: CollectionConfig<'pages'> = {
     {
       name: 'title',
       type: 'text',
+      label: 'Título de la página',
       required: true,
     },
     {
@@ -69,7 +71,7 @@ export const Pages: CollectionConfig<'pages'> = {
       tabs: [
         {
           fields: [hero],
-          label: 'Hero',
+          label: 'Portada',
         },
         {
           label: 'Secciones',
@@ -81,6 +83,8 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
+              label: 'Bloques de la página',
+              labels: { singular: 'Bloque', plural: 'Bloques' },
               blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
               required: true,
               admin: {
@@ -89,12 +93,12 @@ export const Pages: CollectionConfig<'pages'> = {
               },
             },
           ],
-          label: 'Content',
+          label: 'Contenido',
           admin: { condition: (data) => data?.slug !== 'home' },
         },
         {
           name: 'meta',
-          label: 'SEO',
+          label: 'Buscadores (Google)',
           fields: [
             OverviewField({
               titlePath: 'meta.title',
@@ -124,6 +128,7 @@ export const Pages: CollectionConfig<'pages'> = {
     {
       name: 'publishedAt',
       type: 'date',
+      label: 'Fecha de publicación',
       admin: {
         position: 'sidebar',
       },

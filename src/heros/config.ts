@@ -109,7 +109,7 @@ export const hero: Field = {
         admin: {
           initCollapsed: false,
           description:
-            'Pulsa "Añadir Botón" y escribe el nombre en Label y a dónde lleva en Internal link o Custom URL. El estilo del botón no se cambia desde aquí.',
+            'Pulsa "Añadir Botón" y escribe el nombre en "Texto del enlace" y elige a dónde lleva. El estilo del botón no se cambia desde aquí.',
         },
       },
     }),

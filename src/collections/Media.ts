@@ -18,6 +18,7 @@ export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Archivo', plural: 'Archivos' },
   folders: true,
+  admin: { group: 'Contenido' },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -27,11 +28,13 @@ export const Media: CollectionConfig = {
   fields: [
     {
       name: 'alt',
+      label: 'Descripción de la foto',
       type: 'text',
       //required: true,
     },
     {
       name: 'caption',
+      label: 'Pie de foto',
       type: 'richText',
       editor: lexicalEditor({
         features: ({ rootFeatures }) => {

@@ -32,11 +32,13 @@ export const CallToAction: Block = {
       appearances: ['default', 'outline'],
       overrides: {
         maxRows: 2,
+        label: 'Botones',
+        labels: { singular: 'Botón', plural: 'Botones' },
       },
     }),
   ],
   labels: {
-    plural: 'Calls to Action',
-    singular: 'Call to Action',
+    plural: 'Llamados con botón',
+    singular: 'Llamado con botón',
   },
 }

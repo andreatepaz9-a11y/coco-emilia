@@ -91,7 +91,8 @@ export default buildConfig({
         : undefined,
     },
   }),
-  collections: [Pages, Posts, Products, Media, Categories, Users],
+  // Este orden es el que sigue el menú del panel
+  collections: [Products, Categories, Pages, Media, Posts, Users],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer, Instagram],
   plugins: [

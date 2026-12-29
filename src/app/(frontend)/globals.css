@@ -856,3 +856,13 @@ button.bg-primary:hover {
     rotate: 360deg;
   }
 }
+
+/* Los títulos van todos con letra derecha, sin cursiva */
+h1 em,
+h2 em,
+h3 em,
+h1.italic,
+h2.italic,
+h3.italic {
+  font-style: normal;
+}

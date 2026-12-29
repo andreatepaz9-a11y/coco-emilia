@@ -83,7 +83,7 @@ export const InstagramSection: React.FC = async () => {
           <p className="mt-4 text-base md:text-lg">
             {text(instagram.texto, d.texto)}{' '}
             <a
-              className="font-medium underline underline-offset-4 hover:no-underline"
+              className="font-medium text-[#c25678] underline underline-offset-4 hover:no-underline"
               href={INSTAGRAM_URL}
               rel="noopener noreferrer"
               target="_blank"
