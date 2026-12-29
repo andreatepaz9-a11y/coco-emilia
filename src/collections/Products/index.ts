@@ -135,6 +135,23 @@ export const Products: CollectionConfig = {
                   : 'Debe ser uno de los colores que escribiste arriba, en Colores.'
               },
             },
+            {
+              name: 'sizes',
+              type: 'text',
+              label: 'Tallas de este color (opcional)',
+              hasMany: true,
+              admin: {
+                description:
+                  'Llénalo solo si este color no tiene todas las tallas. Escribe una talla y presiona Enter.',
+              },
+              validate: (value: string[] | null | undefined, { data }: { data: unknown }) => {
+                const sizes = (data as { sizes?: string[] } | undefined)?.sizes ?? []
+                const known = sizes.map((size) => size.trim().toLowerCase())
+                return (value ?? []).every((size) => known.includes(size.trim().toLowerCase()))
+                  ? true
+                  : 'Solo puedes usar tallas que escribiste arriba, en Tallas.'
+              },
+            },
           ],
         },
       ],

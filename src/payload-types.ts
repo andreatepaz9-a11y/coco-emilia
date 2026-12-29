@@ -197,6 +197,10 @@ export interface Product {
          * Escribe el mismo nombre que en Colores (ej.: rosa). Al elegir ese color en la tienda, se mostrará esta foto.
          */
         color?: string | null;
+        /**
+         * Llénalo solo si este color no tiene todas las tallas. Escribe una talla y presiona Enter.
+         */
+        sizes?: string[] | null;
         id?: string | null;
       }[]
     | null;
@@ -1400,6 +1404,7 @@ export interface ProductsSelect<T extends boolean = true> {
     | {
         image?: T;
         color?: T;
+        sizes?: T;
         id?: T;
       };
   generateSlug?: T;

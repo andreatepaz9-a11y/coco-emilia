@@ -9,11 +9,18 @@ import { sameColor } from '@/utilities/colorSwatches'
 import { ColorSwatches } from './ColorSwatches'
 import { IMAGE_QUALITY } from '@/utilities/imageQuality'
 
-export type ProductPhoto = { url: string; alt: string; color?: string | null }
+export type ProductPhoto = {
+  url: string
+  alt: string
+  color?: string | null
+  /** Tallas de este color; vacío = todas las del producto */
+  sizes?: string[] | null
+}
 
 type ColorState = {
   selected: string | null
   toggle: (color: string) => void
+  select: (color: string) => void
 }
 
 const ColorContext = createContext<ColorState | null>(null)
@@ -31,6 +38,7 @@ export const ProductColorProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const value = useMemo<ColorState>(
     () => ({
       selected,
+      select: setSelected,
       toggle: (color) =>
         setSelected((current) => (current && sameColor(current, color) ? null : color)),
     }),
@@ -165,13 +173,23 @@ const Thumbnails: React.FC<{
  * miniatura, la foto principal cambia a esa foto.
  */
 export const ColorGallery: React.FC<{ photos: ProductPhoto[] }> = ({ photos }) => {
-  const { selected } = useColor()
+  const { selected, select } = useColor()
   const [picked, setPicked] = useState<string | null>(null)
 
-  // Elegir un color anula la miniatura tocada antes
+  // Elegir un color anula la miniatura tocada antes, salvo que sea de ese mismo color
   useEffect(() => {
-    setPicked(null)
-  }, [selected])
+    setPicked((current) => {
+      const color = photos.find((photo) => photo.url === current)?.color
+      return selected && color && sameColor(color, selected) ? current : null
+    })
+  }, [photos, selected])
+
+  // Tocar la foto de un color también elige ese color, para mostrar sus tallas
+  const pick = (url: string) => {
+    setPicked(url)
+    const color = photos.find((photo) => photo.url === url)?.color
+    if (color) select(color)
+  }
 
   const byColor = selected
     ? photos.find((photo) => photo.color && sameColor(photo.color, selected))
@@ -201,7 +219,7 @@ export const ColorGallery: React.FC<{ photos: ProductPhoto[] }> = ({ photos }) =
         <div className="absolute bottom-2 left-1/2 w-max -translate-x-1/2 rounded-xl bg-white/90 px-2 pb-2 shadow-sm md:static md:w-auto md:translate-x-0 md:bg-transparent md:p-0 md:shadow-none">
           <Thumbnails
             activeUrl={active.url}
-            onPick={setPicked}
+            onPick={pick}
             photos={photos}
             selected={selected}
           />
@@ -234,6 +252,44 @@ export const ColorPicker: React.FC<{ colors: string[] }> = ({ colors }) => {
         selected={selected}
         variant="md"
       />
+    </div>
+  )
+}
+
+/** Tallas del color elegido; sin color elegido (o sin tallas propias), todas las del producto */
+export const SizeOptions: React.FC<{ sizes: string[]; photos: ProductPhoto[] }> = ({
+  sizes,
+  photos,
+}) => {
+  const { selected } = useColor()
+
+  const own = selected
+    ? photos
+        .filter((photo) => photo.color && sameColor(photo.color, selected))
+        .flatMap((photo) => photo.sizes ?? [])
+        .map((size) => size.trim().toLowerCase())
+    : []
+  // Se respeta el orden en que se escribieron las tallas del producto
+  const visible = own.length
+    ? sizes.filter((size) => own.includes(size.trim().toLowerCase()))
+    : sizes
+
+  return (
+    <div className="mt-4 md:mt-6">
+      <h2 aria-live="polite" className="mb-3 text-xs font-medium uppercase tracking-[0.18em]">
+        {visible.length === 1 ? 'Talla disponible' : 'Tallas disponibles'}
+        {own.length > 0 && ` en ${selected}`}
+      </h2>
+      <ul className="flex flex-wrap gap-2">
+        {visible.map((size) => (
+          <li
+            className="flex h-10 min-w-10 items-center justify-center rounded-full border border-input px-2 text-sm"
+            key={size}
+          >
+            {size}
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

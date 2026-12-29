@@ -12,6 +12,7 @@ import {
   ColorGallery,
   ColorPicker,
   ProductColorProvider,
+  SizeOptions,
   type ProductPhoto,
 } from '@/components/Boutique/ProductColors'
 import { IconoCamion } from '@/components/Boutique/IconosAnimados'
@@ -38,19 +39,6 @@ const queryProduct = cache(async (slug: string) => {
   return docs[0] ?? null
 })
 
-const optionPills = (items: string[]) => (
-  <ul className="flex flex-wrap gap-2">
-    {items.map((item) => (
-      <li
-        className="flex h-10 min-w-10 items-center justify-center rounded-full border border-input px-2 text-sm"
-        key={item}
-      >
-        {item}
-      </li>
-    ))}
-  </ul>
-)
-
 export default async function Page({ params: paramsPromise }: Args) {
   const { slug } = await paramsPromise
   const product = await queryProduct(decodeURIComponent(slug))
@@ -58,7 +46,11 @@ export default async function Page({ params: paramsPromise }: Args) {
 
   const category = typeof product.category === 'object' ? product.category : null
   const photos: ProductPhoto[] = assignPhotoColors(
-    (product.images ?? []).map((item) => ({ color: item.color, url: imageUrl(item.image) })),
+    (product.images ?? []).map((item) => ({
+      color: item.color,
+      sizes: item.sizes,
+      url: imageUrl(item.image),
+    })),
     product.colors ?? [],
   ).flatMap((photo, i) => {
     if (!photo.url) return []
@@ -66,6 +58,7 @@ export default async function Page({ params: paramsPromise }: Args) {
       {
         url: photo.url,
         color: photo.color,
+        sizes: photo.sizes,
         alt: photo.color
           ? `${product.title}, color ${photo.color}`
           : i === 0
@@ -138,12 +131,7 @@ export default async function Page({ params: paramsPromise }: Args) {
               )}
 
               {product.sizes && product.sizes.length > 0 && (
-                <div className="mt-4 md:mt-6">
-                  <h2 className="mb-3 text-xs font-medium uppercase tracking-[0.18em]">
-                    {product.sizes.length === 1 ? 'Talla disponible' : 'Tallas disponibles'}
-                  </h2>
-                  {optionPills(product.sizes)}
-                </div>
+                <SizeOptions photos={photos} sizes={product.sizes} />
               )}
             </div>
 
