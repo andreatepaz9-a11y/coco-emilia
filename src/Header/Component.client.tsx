@@ -1,5 +1,6 @@
 'use client'
 import { Instagram, Menu, SearchIcon, X } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
@@ -17,7 +18,7 @@ const isRosa = (color: string) => {
   return ROSA_RGB.every((value, i) => Math.abs(value - Number(match[i + 1])) <= 3)
 }
 
-type NavCategory = { href: string; id: number; title: string }
+type NavCategory = { href: string; id: number; title: string; imagen: string | null }
 
 const navLinkClass =
   'relative py-2 text-xs font-medium uppercase tracking-[0.14em] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 motion-reduce:after:transition-none'
@@ -175,55 +176,57 @@ export const HeaderClient: React.FC<{
           </div>
         </div>
 
-        {/* Menú móvil */}
+        {/* Menú móvil: lista delicada con una foto redonda por colección y los contactos como botones */}
         {menuOpen && (
           <nav
             aria-label="Menú principal"
-            className="absolute inset-x-0 top-full border-b border-border bg-background shadow-sm lg:hidden"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain border-b border-border bg-background shadow-sm lg:hidden"
             id="menu-movil"
           >
-            <ul className="container py-6">
-              {categories.map((category) => (
-                <li className="border-b border-border last:border-b-0" key={category.id}>
-                  <Link
-                    className="flex min-h-14 items-center justify-between font-serif text-2xl"
-                    href={category.href}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {category.title}
-                    <span aria-hidden="true" className="text-sm">
-                      →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-              {paginas.map((pagina) => (
-                <li className="border-b border-border" key={pagina.id}>
-                  <Link
-                    className="flex min-h-12 items-center text-xs font-medium uppercase tracking-[0.14em]"
-                    href={pagina.href}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {pagina.title}
-                  </Link>
-                </li>
-              ))}
-              <li className="pt-4">
-                <a
-                  className="flex min-h-12 items-center text-xs font-medium uppercase tracking-[0.14em]"
-                  href={whatsappUrl()}
-                  onClick={() => setMenuOpen(false)}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Contacto
-                  <span className="sr-only"> por WhatsApp (se abre en una pestaña nueva)</span>
-                </a>
-              </li>
-              {mostrarInstagram && (
-                <li>
+            <div className="container py-4">
+              <ul className="mx-auto max-w-xs divide-y divide-border">
+                {categories.map((category) => (
+                  <li key={category.id}>
+                    <Link
+                      className="flex min-h-14 items-center gap-4 py-1.5"
+                      href={category.href}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <span className="relative size-11 shrink-0 overflow-hidden rounded-full bg-rosa-suave ring-1 ring-rosa ring-offset-2">
+                        {category.imagen ? (
+                          <Image alt="" className="object-cover" fill sizes="88px" src={category.imagen} />
+                        ) : (
+                          <span aria-hidden="true" className="flex h-full items-center justify-center">
+                            ✿
+                          </span>
+                        )}
+                      </span>
+                      <span className="font-serif text-lg">{category.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              {paginas.length > 0 && (
+                <ul className="mt-5 flex flex-wrap justify-center gap-x-6">
+                  {paginas.map((pagina) => (
+                    <li key={pagina.id}>
+                      <Link
+                        className="flex min-h-11 items-center text-xs font-medium uppercase tracking-[0.14em]"
+                        href={pagina.href}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        {pagina.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="mx-auto mt-4 flex max-w-xs gap-3">
+                {mostrarInstagram && (
                   <a
-                    className="flex min-h-12 items-center gap-2 text-xs font-medium uppercase tracking-[0.14em]"
+                    className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-verde text-xs font-medium uppercase tracking-[0.1em]"
                     href={INSTAGRAM_URL}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -232,9 +235,19 @@ export const HeaderClient: React.FC<{
                     Instagram
                     <span className="sr-only">(se abre en una pestaña nueva)</span>
                   </a>
-                </li>
-              )}
-            </ul>
+                )}
+                <a
+                  className="flex min-h-12 flex-1 items-center justify-center rounded-full border border-verde text-xs font-medium uppercase tracking-[0.1em]"
+                  href={whatsappUrl()}
+                  onClick={() => setMenuOpen(false)}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Contacto
+                  <span className="sr-only"> por WhatsApp (se abre en una pestaña nueva)</span>
+                </a>
+              </div>
+            </div>
           </nav>
         )}
       </header>
