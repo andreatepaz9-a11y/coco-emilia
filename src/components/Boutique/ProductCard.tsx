@@ -1,6 +1,6 @@
 'use client'
 import { cn } from '@/utilities/ui'
-import { Heart } from 'lucide-react'
+import { Instagram } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import React, { useState } from 'react'
@@ -10,6 +10,7 @@ import { formatList } from '@/utilities/formatList'
 
 import { ColorSwatches } from './ColorSwatches'
 import { IMAGE_QUALITY } from '@/utilities/imageQuality'
+import { INSTAGRAM_DM_URL } from '@/utilities/instagram'
 
 export type ProductCardProps = {
   href?: string
@@ -48,19 +49,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   name,
   price,
   compareAtPrice,
-  category,
   image,
   imageAlt,
   hoverImage,
   badge,
-  description,
   colors,
   colorImages,
   sizes,
   compact,
   className,
 }) => {
-  const [saved, setSaved] = useState(false)
   const [selectedColor, setSelectedColor] = useState<string | null>(null)
 
   // Foto del color elegido; si ese color no tiene foto propia, se queda la principal
@@ -74,57 +72,42 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     setSelectedColor((current) => (current && sameColor(current, color) ? null : color))
 
   return (
-    <article className={cn('group relative', className)}>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-crema">
-        <Image
-          alt={imageAlt}
-          className={cn(
-            'object-cover transition-opacity duration-300',
-            showHover && 'group-hover:opacity-0 group-focus-within:opacity-0',
-          )}
-          fill
-          key={mainImage}
-          quality={IMAGE_QUALITY}
-          sizes="(min-width: 1024px) 25vw, 50vw"
-          src={mainImage}
-        />
-        {showHover && hoverImage && (
+    <article className={cn('group flex h-full flex-col text-center', className)}>
+      <div className="relative flex flex-1 flex-col">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-rosa-suave">
           <Image
-            alt=""
-            aria-hidden="true"
-            className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+            alt={imageAlt}
+            className={cn(
+              'object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none',
+              showHover && 'group-hover:opacity-0 group-focus-within:opacity-0',
+            )}
             fill
+            key={mainImage}
             quality={IMAGE_QUALITY}
-            sizes="(min-width: 1024px) 25vw, 50vw"
-            src={hoverImage}
+            sizes="(min-width: 1024px) 18rem, 80vw"
+            src={mainImage}
           />
-        )}
+          {showHover && hoverImage && (
+            <Image
+              alt=""
+              aria-hidden="true"
+              className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+              fill
+              quality={IMAGE_QUALITY}
+              sizes="(min-width: 1024px) 18rem, 80vw"
+              src={hoverImage}
+            />
+          )}
 
-        {badge && (
-          <span className="absolute left-3 top-3 bg-oliva px-3 py-1 text-xs font-medium uppercase tracking-[0.1em] text-verde">
-            {badge}
-          </span>
-        )}
+          {badge && (
+            <span className="absolute left-2 top-2 rounded-full bg-white/95 px-3 py-1 text-[0.625rem] font-medium uppercase tracking-[0.1em] text-verde">
+              {badge}
+            </span>
+          )}
+        </div>
 
-        <button
-          aria-label={saved ? `Quitar ${name} de favoritos` : `Guardar ${name} en favoritos`}
-          aria-pressed={saved}
-          className="absolute right-1 top-1 z-10 flex size-11 cursor-pointer items-center justify-center text-verde transition-transform duration-200 hover:scale-110 motion-reduce:transition-none"
-          onClick={() => setSaved((value) => !value)}
-          type="button"
-        >
-          <Heart aria-hidden="true" className={cn('size-5', saved && 'fill-verde')} />
-        </button>
-      </div>
-
-      <div className="mt-4 space-y-1">
-        {!compact && (
-          <p className="text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-            {category}
-          </p>
-        )}
-        <h3 className="text-base font-medium">
-          {/* El enlace se extiende sobre toda la tarjeta; el corazón queda por encima (z-10) */}
+        <h3 className="mt-3 text-sm font-medium md:text-base">
+          {/* El enlace se extiende sobre la foto y el nombre; los colores quedan por encima (z-10) */}
           {href ? (
             <Link className="after:absolute after:inset-0" href={href}>
               {name}
@@ -133,7 +116,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             name
           )}
         </h3>
-        <p className="flex items-baseline gap-2 text-sm tabular-nums">
+        <p className="mt-0.5 flex items-baseline justify-center gap-2 text-sm tabular-nums">
           <span>{formatPrice(price)}</span>
           {compareAtPrice && (
             <span className="text-muted-foreground line-through">
@@ -142,19 +125,31 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </span>
           )}
         </p>
-        {!compact && description && <p className="text-sm">{description}</p>}
-        {!compact && colors && colors.length > 0 && (
-          <ColorSwatches colors={colors} onSelect={toggleColor} selected={selectedColor} />
-        )}
-        {!compact && colors && colors.length > 0 && (
-          <p aria-live="polite" className="min-h-5 text-sm capitalize">
-            {selectedColor ? `Color: ${selectedColor}` : null}
-          </p>
-        )}
         {!compact && sizes && sizes.length > 0 && (
-          <p className="text-sm text-muted-foreground">{sizesText(sizes)}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{sizesText(sizes)}</p>
         )}
+        {!compact && colors && colors.length > 0 && (
+          <div className="mt-2 flex justify-center">
+            <ColorSwatches colors={colors} onSelect={toggleColor} selected={selectedColor} />
+          </div>
+        )}
+        <p aria-live="polite" className="text-xs capitalize">
+          {selectedColor ? `Color: ${selectedColor}` : null}
+        </p>
       </div>
+
+      {!compact && (
+        <a
+          aria-label={`Pedir ${name} por Instagram (se abre en una pestaña nueva)`}
+          className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-full bg-verde text-xs font-medium uppercase tracking-[0.1em] text-white"
+          href={INSTAGRAM_DM_URL}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <Instagram aria-hidden="true" className="size-4" />
+          Pedir
+        </a>
+      )}
     </article>
   )
 }

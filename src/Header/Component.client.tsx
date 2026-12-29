@@ -44,6 +44,8 @@ export const HeaderClient: React.FC<{
   // Sobre la portada gigante el menú es transparente; al bajar se vuelve sólido
   const [bajado, setBajado] = useState(false)
   const pathname = usePathname()
+  // Dónde termina la cabecera: el menú del celular llena desde ahí hasta abajo
+  const [inicioMenu, setInicioMenu] = useState(0)
 
   useEffect(() => {
     let frame = 0
@@ -82,6 +84,10 @@ export const HeaderClient: React.FC<{
 
   useEffect(() => {
     if (!menuOpen) return
+    setInicioMenu(headerRef.current?.getBoundingClientRect().bottom ?? 0)
+    // Con el menú abierto la página de atrás no se desplaza
+    const anterior = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false)
@@ -89,7 +95,10 @@ export const HeaderClient: React.FC<{
       }
     }
     document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = anterior
+      document.removeEventListener('keydown', onKeyDown)
+    }
   }, [menuOpen])
 
   return (
@@ -180,11 +189,12 @@ export const HeaderClient: React.FC<{
         {menuOpen && (
           <nav
             aria-label="Menú principal"
-            className="absolute inset-x-0 top-full max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain border-b border-border bg-background shadow-sm lg:hidden"
+            className="absolute inset-x-0 top-full overflow-y-auto overscroll-contain bg-background lg:hidden"
             id="menu-movil"
+            style={{ height: `calc(100dvh - ${inicioMenu}px)` }}
           >
-            <div className="container py-4">
-              <ul className="mx-auto max-w-xs divide-y divide-border">
+            <div className="container flex min-h-full flex-col py-4">
+              <ul className="mx-auto w-full max-w-xs divide-y divide-border">
                 {categories.map((category) => (
                   <li key={category.id}>
                     <Link
@@ -223,7 +233,7 @@ export const HeaderClient: React.FC<{
                 </ul>
               )}
 
-              <div className="mx-auto mt-4 flex max-w-xs gap-3">
+              <div className="mx-auto mt-auto flex w-full max-w-xs gap-3 pb-[env(safe-area-inset-bottom)] pt-4">
                 {mostrarInstagram && (
                   <a
                     className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-verde text-xs font-medium uppercase tracking-[0.1em]"

@@ -47,21 +47,22 @@ export default async function Page({ params: paramsPromise }: Args) {
   })
 
   return (
-    <div className="container py-12 md:py-20">
-      <nav aria-label="Ruta de navegación" className="mb-8 text-xs uppercase tracking-[0.14em]">
-        <Link className="underline-offset-4 hover:underline" href="/">
-          Inicio
-        </Link>
-        <span aria-hidden="true"> / </span>
-        <span aria-current="page">{category.name}</span>
-      </nav>
-
-      <h1 className="mb-12 font-serif text-5xl md:mb-16 md:text-6xl">{category.name}</h1>
+    <div className="container pb-16 pt-5 md:pb-24 md:pt-8">
+      <header className="mb-8 rounded-xl bg-rosa-suave px-5 py-8 text-center md:mb-12 md:py-12">
+        <nav aria-label="Ruta de navegación" className="mb-2 text-[0.6875rem] uppercase tracking-[0.14em]">
+          <Link className="underline-offset-4 hover:underline" href="/">
+            Inicio
+          </Link>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page">{category.name}</span>
+        </nav>
+        <h1 className="font-serif text-4xl md:text-5xl">{category.name}</h1>
+      </header>
 
       {docs.length > 0 ? (
         <ProductGrid products={docs} />
       ) : (
-        <div className="max-w-xl">
+        <div className="mx-auto max-w-xl text-center">
           <p className="text-lg leading-relaxed">
             Estamos preparando esta colección. Mientras tanto, puedes ver las novedades en nuestro
             Instagram{' '}
@@ -78,6 +79,15 @@ export default async function Page({ params: paramsPromise }: Args) {
           </p>
         </div>
       )}
+
+      <p className="mt-12 text-center">
+        <Link
+          className="inline-flex min-h-11 items-center rounded-full border border-verde px-7 text-xs font-medium uppercase tracking-[0.1em]"
+          href="/#categorias"
+        >
+          Ver otras colecciones
+        </Link>
+      </p>
     </div>
   )
 }

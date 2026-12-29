@@ -13,20 +13,20 @@ export const ProductGrid: React.FC<{ products: Product[]; compact?: boolean }> =
   products,
   compact,
 }) => {
+  const ancho =
+    products.length === 1
+      ? 'w-full max-w-[19rem]'
+      : 'w-[calc((100%-0.75rem)/2)] md:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4.5rem)/4)]'
+
   return (
-    <ul
-      className={
-        compact
-          ? 'grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-3'
-          : 'grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-8'
-      }
-    >
+    // Centrado: con pocos productos no queda media página vacía
+    <ul className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-3 gap-y-10 md:gap-x-6">
       {products.map((product) => {
         const main = imageUrl(product.images?.[0]?.image)
         if (!main) return null
 
         return (
-          <li key={product.id}>
+          <li className={ancho} key={product.id}>
             <ProductCard
               compact={compact}
               badge={product.badge ?? undefined}
