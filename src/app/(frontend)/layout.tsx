@@ -6,6 +6,7 @@ import { Jost, Playfair_Display } from 'next/font/google'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
+import { AvisoInstagram } from '@/components/Boutique/AvisoInstagram'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
 import { Providers } from '@/providers'
@@ -46,6 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Header />
           {children}
           <Footer />
+          <AvisoInstagram />
         </Providers>
       </body>
     </html>
