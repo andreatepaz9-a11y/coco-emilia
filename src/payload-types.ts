@@ -183,6 +183,10 @@ export interface Product {
    */
   colors?: string[] | null;
   /**
+   * Escribe aquí el color que se acabó (igual que arriba) y presiona Enter. Cuando vuelva, quítalo.
+   */
+  soldOutColors?: string[] | null;
+  /**
    * Escribe una talla y presiona Enter. Ej.: 5, 6, 7 o S, M, L
    */
   sizes?: string[] | null;
@@ -1400,6 +1404,7 @@ export interface ProductsSelect<T extends boolean = true> {
   price?: T;
   compareAtPrice?: T;
   colors?: T;
+  soldOutColors?: T;
   sizes?: T;
   badge?: T;
   images?:

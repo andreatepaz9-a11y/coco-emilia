@@ -2,6 +2,7 @@ import React from 'react'
 
 import type { Media, Product } from '@/payload-types'
 
+import { isSoldOut } from '@/utilities/soldOut'
 import { ProductCard } from './ProductCard'
 
 export const imageUrl = (image: number | Media | null | undefined) =>
@@ -27,7 +28,7 @@ export const ProductGrid: React.FC<{ products: Product[]; compact?: boolean }> =
           <li className={ancho} key={product.id}>
             <ProductCard
               compact={compact}
-              badge={product.badge ?? undefined}
+              badge={isSoldOut(product) ? 'Agotado' : (product.badge ?? undefined)}
               compareAtPrice={product.compareAtPrice ?? undefined}
               hoverImage={imageUrl(product.images?.[1]?.image) ?? undefined}
               href={product.slug ? `/producto/${product.slug}` : undefined}

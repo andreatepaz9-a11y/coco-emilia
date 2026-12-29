@@ -1,16 +1,15 @@
 import type { Metadata } from 'next'
 
-import { Instagram } from 'lucide-react'
 import configPromise from '@payload-config'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import React, { cache } from 'react'
 
-import { INSTAGRAM_DM_URL } from '@/utilities/instagram'
 import {
   ColorGallery,
   ColorPicker,
+  OrderButton,
   ProductColorProvider,
   SizeOptions,
   type ProductPhoto,
@@ -18,6 +17,7 @@ import {
 import { IconoCamion } from '@/components/Boutique/IconosAnimados'
 import { imageUrl } from '@/components/Boutique/ProductGrid'
 import { assignPhotoColors } from '@/utilities/colorSwatches'
+import { isSoldOut } from '@/utilities/soldOut'
 
 type Args = {
   params: Promise<{ slug: string }>
@@ -45,7 +45,7 @@ export default async function Page({ params: paramsPromise }: Args) {
   if (!product) notFound()
 
   const category = typeof product.category === 'object' ? product.category : null
-  const soldOut = product.badge === 'Agotado'
+  const soldOut = isSoldOut(product)
   const photos: ProductPhoto[] = assignPhotoColors(
     (product.images ?? []).map((item) => ({
       color: item.color,
@@ -110,11 +110,11 @@ export default async function Page({ params: paramsPromise }: Args) {
                   {formatPrice(product.compareAtPrice)}
                 </span>
               ) : null}
-              {product.badge && (
+              {(soldOut || product.badge) && (
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-medium uppercase tracking-[0.1em] ${soldOut ? 'bg-[#141414] text-white' : 'bg-rosa-suave text-verde'}`}
                 >
-                  {product.badge}
+                  {soldOut ? 'Agotado' : product.badge}
                 </span>
               )}
             </p>
@@ -130,29 +130,20 @@ export default async function Page({ params: paramsPromise }: Args) {
             {/* Opciones, separadas con una línea */}
             <div className="mt-4 border-t border-border pt-1 md:mt-6 md:pt-2">
               {product.colors && product.colors.length > 0 && (
-                <ColorPicker colors={product.colors} />
+                <ColorPicker colors={product.colors} soldOutColors={product.soldOutColors ?? []} />
               )}
 
               {product.sizes && product.sizes.length > 0 && (
-                <SizeOptions photos={photos} sizes={product.sizes} soldOut={soldOut} />
+                <SizeOptions
+                  photos={photos}
+                  sizes={product.sizes}
+                  soldOut={soldOut}
+                  soldOutColors={product.soldOutColors ?? []}
+                />
               )}
             </div>
 
-            <a
-              className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-8 text-[0.8125rem] font-medium uppercase tracking-[0.1em] text-primary-foreground transition-colors duration-200 hover:bg-primary/90 md:mt-8"
-              href={INSTAGRAM_DM_URL}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <Instagram aria-hidden="true" className="size-4" />
-              {soldOut ? 'Preguntar si vuelve' : 'Pedir por Instagram'}
-              <span className="sr-only"> (se abre en una pestaña nueva)</span>
-            </a>
-            <p className="mt-3 text-center text-xs text-muted-foreground md:text-sm">
-              {soldOut
-                ? 'Escríbenos y te avisamos.'
-                : 'Escríbenos y dinos el nombre del producto, el color y la talla.'}
-            </p>
+            <OrderButton soldOut={soldOut} soldOutColors={product.soldOutColors ?? []} />
 
             {/* El mismo camioncito animado del inicio */}
             <div className="revelar visible mt-5 md:mt-6">

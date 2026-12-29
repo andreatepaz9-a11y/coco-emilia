@@ -1,9 +1,10 @@
 'use client'
 import Image from 'next/image'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Instagram } from 'lucide-react'
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 
 import { cn } from '@/utilities/ui'
+import { INSTAGRAM_DM_URL } from '@/utilities/instagram'
 import { sameColor } from '@/utilities/colorSwatches'
 
 import { ColorSwatches } from './ColorSwatches'
@@ -229,7 +230,10 @@ export const ColorGallery: React.FC<{ photos: ProductPhoto[] }> = ({ photos }) =
   )
 }
 
-export const ColorPicker: React.FC<{ colors: string[] }> = ({ colors }) => {
+export const ColorPicker: React.FC<{ colors: string[]; soldOutColors?: string[] }> = ({
+  colors,
+  soldOutColors,
+}) => {
   const { selected, toggle } = useColor()
 
   return (
@@ -244,12 +248,19 @@ export const ColorPicker: React.FC<{ colors: string[] }> = ({ colors }) => {
         )}
       </h2>
       {/* En el celular, solo los círculos; en computadora, con el nombre */}
-      <ColorSwatches className="md:hidden" colors={colors} onSelect={toggle} selected={selected} />
+      <ColorSwatches
+        className="md:hidden"
+        colors={colors}
+        onSelect={toggle}
+        selected={selected}
+        soldOut={soldOutColors}
+      />
       <ColorSwatches
         className="hidden md:flex"
         colors={colors}
         onSelect={toggle}
         selected={selected}
+        soldOut={soldOutColors}
         variant="md"
       />
     </div>
@@ -262,8 +273,11 @@ export const SizeOptions: React.FC<{
   photos: ProductPhoto[]
   /** Producto agotado: las tallas se muestran tachadas */
   soldOut?: boolean
-}> = ({ sizes, photos, soldOut }) => {
+  soldOutColors?: string[]
+}> = ({ sizes, photos, soldOut: productSoldOut, soldOutColors }) => {
   const { selected } = useColor()
+  const colorOut = useColorSoldOut(soldOutColors)
+  const soldOut = productSoldOut || colorOut
 
   const own = selected
     ? photos
@@ -279,7 +293,9 @@ export const SizeOptions: React.FC<{
   return (
     <div className="mt-4 md:mt-6">
       <h2 aria-live="polite" className="mb-3 text-xs font-medium uppercase tracking-[0.18em]">
-        {soldOut ? (
+        {colorOut ? (
+          `Agotado en ${selected}`
+        ) : soldOut ? (
           'Tallas'
         ) : (
           <>
@@ -302,5 +318,39 @@ export const SizeOptions: React.FC<{
         ))}
       </ul>
     </div>
+  )
+}
+
+const useColorSoldOut = (soldOutColors?: string[]) => {
+  const { selected } = useColor()
+  return Boolean(selected && soldOutColors?.some((color) => sameColor(color, selected)))
+}
+
+/** Botón de pedido: si lo elegido está agotado, pregunta si vuelve */
+export const OrderButton: React.FC<{ soldOut?: boolean; soldOutColors?: string[] }> = ({
+  soldOut: productSoldOut,
+  soldOutColors,
+}) => {
+  const colorOut = useColorSoldOut(soldOutColors)
+  const soldOut = productSoldOut || colorOut
+
+  return (
+    <>
+      <a
+        className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-8 text-[0.8125rem] font-medium uppercase tracking-[0.1em] text-primary-foreground transition-colors duration-200 hover:bg-primary/90 md:mt-8"
+        href={INSTAGRAM_DM_URL}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <Instagram aria-hidden="true" className="size-4" />
+        {soldOut ? 'Preguntar si vuelve' : 'Pedir por Instagram'}
+        <span className="sr-only"> (se abre en una pestaña nueva)</span>
+      </a>
+      <p aria-live="polite" className="mt-3 text-center text-xs text-muted-foreground md:text-sm">
+        {soldOut
+          ? 'Escríbenos y te avisamos.'
+          : 'Escríbenos y dinos el nombre del producto, el color y la talla.'}
+      </p>
+    </>
   )
 }

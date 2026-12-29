@@ -80,6 +80,22 @@ export const Products: CollectionConfig = {
       },
     },
     {
+      name: 'soldOutColors',
+      type: 'text',
+      label: 'Colores agotados',
+      hasMany: true,
+      admin: {
+        description:
+          'Escribe aquí el color que se acabó (igual que arriba) y presiona Enter. Cuando vuelva, quítalo.',
+      },
+      validate: (value: string[] | null | undefined, { data }: { data: unknown }) => {
+        const colors = (data as { colors?: string[] } | undefined)?.colors ?? []
+        return (value ?? []).every((out) => colors.some((color) => sameColor(color, out)))
+          ? true
+          : 'Solo puedes usar colores que escribiste arriba, en Colores.'
+      },
+    },
+    {
       name: 'sizes',
       type: 'text',
       label: 'Tallas',
