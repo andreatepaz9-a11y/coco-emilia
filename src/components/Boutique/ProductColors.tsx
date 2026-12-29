@@ -235,13 +235,14 @@ export const ColorPicker: React.FC<{ colors: string[]; soldOutColors?: string[] 
   soldOutColors,
 }) => {
   const { selected, toggle } = useColor()
+  const out = useColorSoldOut(soldOutColors)
 
   return (
     <div className="mt-4 md:mt-8">
       <h2 aria-live="polite" className="mb-3 text-xs font-medium uppercase tracking-[0.18em]">
         {selected ? (
           <>
-            Color: <span className="font-semibold">{selected}</span>
+            Color: <span className="font-semibold">{out ? 'Agotado' : selected}</span>
           </>
         ) : (
           'Colores disponibles'
@@ -293,9 +294,7 @@ export const SizeOptions: React.FC<{
   return (
     <div className="mt-4 md:mt-6">
       <h2 aria-live="polite" className="mb-3 text-xs font-medium uppercase tracking-[0.18em]">
-        {colorOut ? (
-          `Agotado en ${selected}`
-        ) : soldOut ? (
+        {soldOut ? (
           'Tallas'
         ) : (
           <>
