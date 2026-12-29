@@ -37,7 +37,7 @@ export const CategoryMosaic: React.FC = async () => {
   }))
   const tarjetas: Tarjeta[] = colecciones.manual
     ? colecciones.tarjetas
-    : [...deCategorias, ...colecciones.tarjetas]
+    : [...colecciones.tarjetas, ...deCategorias] // las tarjetas propias (ej. Ofertas) van primero
 
   if (tarjetas.length === 0) return null
 
