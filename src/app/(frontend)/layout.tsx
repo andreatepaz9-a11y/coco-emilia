@@ -33,8 +33,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html className={cn(jost.variable, playfair.variable, GeistMono.variable)} lang="es-GT" suppressHydrationWarning>
       <head>
         <InitTheme />
-        <link href="/favicon.ico" rel="icon" sizes="32x32" />
-        <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        <link href="/brand/icono.png" rel="icon" type="image/png" sizes="192x192" />
+        <link href="/brand/icono.png" rel="apple-touch-icon" />
       </head>
       <body suppressHydrationWarning>
         <Providers>
@@ -55,10 +55,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 }
 
 export const metadata: Metadata = {
+  title: 'Coco Emilia',
+  description: 'Moda y accesorios con envíos a toda Guatemala. Haz tu pedido por Instagram.',
   metadataBase: new URL(getServerSideURL()),
   openGraph: mergeOpenGraph(),
   twitter: {
     card: 'summary_large_image',
-    creator: '@payloadcms',
   },
 }
