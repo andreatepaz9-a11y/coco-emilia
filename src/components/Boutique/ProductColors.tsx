@@ -101,7 +101,7 @@ const Thumbnails: React.FC<{
   )
 
   return (
-    <div className="mt-3 flex items-center gap-2">
+    <div className="mt-2 flex items-center justify-center gap-2 md:mt-3 md:justify-start">
       <button
         aria-label="Fotos anteriores"
         className={arrowClass}
@@ -126,7 +126,7 @@ const Thumbnails: React.FC<{
                 aria-current={isActive}
                 aria-label={`Ver foto ${i + 1}${photo.color ? `, color ${photo.color}` : ''}`}
                 className={cn(
-                  'relative block h-[70px] w-14 cursor-pointer overflow-hidden rounded-md border-2 bg-crema transition-colors duration-200 focus-visible:outline-offset-[-2px] sm:h-20 sm:w-16',
+                  'relative block h-14 w-11 cursor-pointer md:h-[70px] md:w-14 overflow-hidden rounded-md border-2 bg-crema transition-colors duration-200 focus-visible:outline-offset-[-2px] sm:h-20 sm:w-16',
                   isActive ? 'border-verde' : 'border-transparent hover:border-verde/40',
                 )}
                 onClick={() => onPick(photo.url)}
@@ -181,8 +181,8 @@ export const ColorGallery: React.FC<{ photos: ProductPhoto[] }> = ({ photos }) =
   if (!active) return null
 
   return (
-    <div>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-crema">
+    <div className="relative md:static">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-crema">
         <Image
           alt={active.alt}
           className="object-cover"
@@ -197,7 +197,15 @@ export const ColorGallery: React.FC<{ photos: ProductPhoto[] }> = ({ photos }) =
       </div>
 
       {photos.length > 1 && (
-        <Thumbnails activeUrl={active.url} onPick={setPicked} photos={photos} selected={selected} />
+        // En el celular las miniaturas van encima de la foto; en computadora, debajo
+        <div className="absolute bottom-2 left-1/2 w-max -translate-x-1/2 rounded-xl bg-white/90 px-2 pb-2 shadow-sm md:static md:w-auto md:translate-x-0 md:bg-transparent md:p-0 md:shadow-none">
+          <Thumbnails
+            activeUrl={active.url}
+            onPick={setPicked}
+            photos={photos}
+            selected={selected}
+          />
+        </div>
       )}
     </div>
   )
@@ -207,7 +215,7 @@ export const ColorPicker: React.FC<{ colors: string[] }> = ({ colors }) => {
   const { selected, toggle } = useColor()
 
   return (
-    <div className="mt-8">
+    <div className="mt-4 md:mt-8">
       <h2 aria-live="polite" className="mb-3 text-xs font-medium uppercase tracking-[0.18em]">
         {selected ? (
           <>
@@ -217,7 +225,15 @@ export const ColorPicker: React.FC<{ colors: string[] }> = ({ colors }) => {
           'Colores disponibles'
         )}
       </h2>
-      <ColorSwatches colors={colors} onSelect={toggle} selected={selected} variant="md" />
+      {/* En el celular, solo los círculos; en computadora, con el nombre */}
+      <ColorSwatches className="md:hidden" colors={colors} onSelect={toggle} selected={selected} />
+      <ColorSwatches
+        className="hidden md:flex"
+        colors={colors}
+        onSelect={toggle}
+        selected={selected}
+        variant="md"
+      />
     </div>
   )
 }

@@ -2,8 +2,6 @@ import React from 'react'
 
 import type { Media, Product } from '@/payload-types'
 
-import { assignPhotoColors } from '@/utilities/colorSwatches'
-
 import { ProductCard } from './ProductCard'
 
 export const imageUrl = (image: number | Media | null | undefined) =>
@@ -30,19 +28,7 @@ export const ProductGrid: React.FC<{ products: Product[]; compact?: boolean }> =
             <ProductCard
               compact={compact}
               badge={product.badge ?? undefined}
-              category={typeof product.category === 'object' ? product.category.title : ''}
-              colorImages={assignPhotoColors(
-                (product.images ?? []).map((item) => ({
-                  color: item.color,
-                  url: imageUrl(item.image),
-                })),
-                product.colors ?? [],
-              ).flatMap((photo) =>
-                photo.color && photo.url ? [{ color: photo.color, image: photo.url }] : [],
-              )}
-              colors={product.colors ?? undefined}
               compareAtPrice={product.compareAtPrice ?? undefined}
-              description={product.description ?? undefined}
               hoverImage={imageUrl(product.images?.[1]?.image) ?? undefined}
               href={product.slug ? `/producto/${product.slug}` : undefined}
               image={main}

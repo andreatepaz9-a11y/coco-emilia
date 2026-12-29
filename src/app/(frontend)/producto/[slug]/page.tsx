@@ -1,18 +1,20 @@
 import type { Metadata } from 'next'
 
+import { Instagram } from 'lucide-react'
 import configPromise from '@payload-config'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import React, { cache } from 'react'
 
-import { INSTAGRAM_URL } from '@/utilities/instagram'
+import { INSTAGRAM_DM_URL } from '@/utilities/instagram'
 import {
   ColorGallery,
   ColorPicker,
   ProductColorProvider,
   type ProductPhoto,
 } from '@/components/Boutique/ProductColors'
+import { IconoCamion } from '@/components/Boutique/IconosAnimados'
 import { imageUrl } from '@/components/Boutique/ProductGrid'
 import { assignPhotoColors } from '@/utilities/colorSwatches'
 
@@ -39,7 +41,7 @@ const queryProduct = cache(async (slug: string) => {
 const optionPills = (items: string[]) => (
   <ul className="flex flex-wrap gap-2">
     {items.map((item) => (
-      <li className="border border-input px-4 py-2 text-sm" key={item}>
+      <li className="rounded-full border border-input px-3.5 py-1 text-sm md:px-4 md:py-2" key={item}>
         {item}
       </li>
     ))}
@@ -71,8 +73,8 @@ export default async function Page({ params: paramsPromise }: Args) {
   })
 
   return (
-    <div className="container py-12 md:py-20">
-      <nav aria-label="Ruta de navegación" className="mb-8 text-xs uppercase tracking-[0.14em]">
+    <div className="container py-5 md:py-20">
+      <nav aria-label="Ruta de navegación" className="mb-2 text-[0.6875rem] uppercase md:mb-8 md:text-xs tracking-[0.14em]">
         <Link className="underline-offset-4 hover:underline" href="/">
           Inicio
         </Link>
@@ -92,18 +94,18 @@ export default async function Page({ params: paramsPromise }: Args) {
       </nav>
 
       <ProductColorProvider>
-        <div className="grid gap-10 md:grid-cols-[1.2fr_1fr] md:gap-16">
+        <div className="grid gap-4 md:grid-cols-[1.2fr_1fr] md:gap-16">
           {/* Fotos: al elegir un color, su foto pasa al primer lugar */}
           <ColorGallery photos={photos} />
 
           {/* Información: se queda a la vista al desplazarse en escritorio */}
-          <div className="md:sticky md:top-32 md:self-start">
+          <div className="md:sticky md:top-32 md:w-full md:max-w-lg md:self-start">
             {category && (
-              <p className="mb-3 text-[0.8125rem] font-medium uppercase tracking-[0.14em]">{category.title}</p>
+              <p className="mb-3 hidden md:block text-[0.8125rem] font-medium uppercase tracking-[0.14em]">{category.title}</p>
             )}
-            <h1 className="font-serif text-4xl leading-tight md:text-5xl">{product.title}</h1>
+            <h1 className="font-serif text-2xl leading-tight md:text-5xl">{product.title}</h1>
 
-            <p className="mt-6 flex items-baseline gap-3 text-xl tabular-nums">
+            <p className="mt-2 flex items-baseline gap-3 text-lg md:mt-6 md:text-xl tabular-nums">
               <span>{formatPrice(product.price)}</span>
               {product.compareAtPrice ? (
                 <span className="text-base text-muted-foreground line-through">
@@ -112,39 +114,64 @@ export default async function Page({ params: paramsPromise }: Args) {
                 </span>
               ) : null}
               {product.badge && (
-                <span className="bg-oliva px-3 py-1 text-xs font-medium uppercase tracking-[0.1em] text-verde">
+                <span className="rounded-full bg-rosa-suave px-3 py-1 text-xs font-medium uppercase tracking-[0.1em] text-verde">
                   {product.badge}
                 </span>
               )}
             </p>
 
-            {product.description && (
-              <p className="mt-6 text-base leading-relaxed md:text-lg">{product.description}</p>
-            )}
+            {/* Si la descripción solo repite el nombre, no se muestra */}
+            {product.description &&
+              product.description.trim().toLowerCase() !== product.title.trim().toLowerCase() && (
+                <p className="mt-2 text-sm leading-relaxed md:mt-4 md:text-base">
+                  {product.description}
+                </p>
+              )}
 
-            {product.colors && product.colors.length > 0 && <ColorPicker colors={product.colors} />}
+            {/* Opciones, separadas con una línea */}
+            <div className="mt-4 border-t border-border pt-1 md:mt-6 md:pt-2">
+              {product.colors && product.colors.length > 0 && (
+                <ColorPicker colors={product.colors} />
+              )}
 
-            {product.sizes && product.sizes.length > 0 && (
-              <div className="mt-6">
-                <h2 className="mb-3 text-xs font-medium uppercase tracking-[0.18em]">
-                  {product.sizes.length === 1 ? 'Talla disponible' : 'Tallas disponibles'}
-                </h2>
-                {optionPills(product.sizes)}
-              </div>
-            )}
+              {product.sizes && product.sizes.length > 0 && (
+                <div className="mt-4 md:mt-6">
+                  <h2 className="mb-3 text-xs font-medium uppercase tracking-[0.18em]">
+                    {product.sizes.length === 1 ? 'Talla disponible' : 'Tallas disponibles'}
+                  </h2>
+                  {optionPills(product.sizes)}
+                </div>
+              )}
+            </div>
 
             <a
-              className="mt-10 inline-flex h-12 w-full items-center justify-center rounded-full bg-primary px-8 text-[0.8125rem] font-medium uppercase tracking-[0.1em] text-primary-foreground transition-colors duration-200 hover:bg-primary/90 md:w-auto"
-              href={INSTAGRAM_URL}
+              className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-8 text-[0.8125rem] font-medium uppercase tracking-[0.1em] text-primary-foreground transition-colors duration-200 hover:bg-primary/90 md:mt-8"
+              href={INSTAGRAM_DM_URL}
               rel="noopener noreferrer"
               target="_blank"
             >
+              <Instagram aria-hidden="true" className="size-4" />
               Pedir por Instagram
               <span className="sr-only"> (se abre en una pestaña nueva)</span>
             </a>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Escríbenos por mensaje directo y dinos el nombre del producto, el color y la talla.
+            <p className="mt-3 text-center text-xs text-muted-foreground md:text-sm">
+              Escríbenos y dinos el nombre del producto, el color y la talla.
             </p>
+
+            {/* El mismo camioncito animado del inicio */}
+            <div className="revelar visible mt-5 md:mt-6">
+              <div className="flex items-center gap-4 rounded-xl bg-rosa-suave px-4 py-3">
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-rosa">
+                  <IconoCamion className="size-10" />
+                </span>
+                <p>
+                  <span className="block font-serif text-lg leading-snug">
+                    Envíos a toda Guatemala
+                  </span>
+                  <span className="block text-sm">Te lo mandamos a donde estés.</span>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </ProductColorProvider>

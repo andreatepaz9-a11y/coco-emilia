@@ -93,7 +93,7 @@ export const ColorSwatches: React.FC<Props> = ({
               <button
                 aria-pressed={active}
                 className={cn(
-                  'flex min-h-11 cursor-pointer items-center gap-3 border px-4 py-2 text-sm transition-colors duration-200',
+                  'flex min-h-11 cursor-pointer items-center gap-3 rounded-full border px-4 py-2 text-sm transition-colors duration-200',
                   active ? 'border-verde bg-rosa-suave' : 'border-input hover:bg-rosa-suave',
                 )}
                 onClick={() => onSelect(color)}
@@ -102,7 +102,7 @@ export const ColorSwatches: React.FC<Props> = ({
                 {content}
               </button>
             ) : (
-              <span className="flex items-center gap-2 border border-input px-3 py-2 text-sm">
+              <span className="flex items-center gap-2 rounded-full border border-input px-3 py-2 text-sm">
                 {content}
               </span>
             )}
