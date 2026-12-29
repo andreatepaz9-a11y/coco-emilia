@@ -818,14 +818,16 @@ button.bg-primary:hover {
   }
 
   /* Botones y tarjetas se levantan al pasar el mouse */
-  article :is(a, button).rounded-full,
+  /* Los enlaces que cubren toda la tarjeta (after:absolute) no se mueven: al levantarse,
+     su zona se encoge al tamaño del botón y el efecto parpadea */
+  article :is(a, button).rounded-full:not([class*='after:absolute']),
   footer a {
     transition:
       translate 0.25s ease,
       background-color 0.25s ease,
       color 0.25s ease;
   }
-  article :is(a, button).rounded-full:hover,
+  article :is(a, button).rounded-full:not([class*='after:absolute']):hover,
   footer a:hover {
     translate: 0 -3px;
   }
