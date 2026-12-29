@@ -73,7 +73,7 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
           type="search"
         />
         <button
-          className="h-12 cursor-pointer rounded-full bg-primary px-6 text-xs font-medium uppercase tracking-[0.12em] text-primary-foreground transition-colors duration-200 hover:bg-primary/90"
+          className="h-12 cursor-pointer rounded-full bg-primary px-6 text-[0.8125rem] font-medium uppercase tracking-[0.1em] text-primary-foreground transition-colors duration-200 hover:bg-primary/90"
           type="submit"
         >
           Buscar
@@ -100,7 +100,7 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
             {categories.map((category) => (
               <li key={category.id}>
                 <Link
-                  className="inline-flex h-11 items-center rounded-full border border-primary px-5 text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-200 hover:bg-rosa"
+                  className="inline-flex h-11 items-center rounded-full border border-primary px-5 text-[0.8125rem] font-medium uppercase tracking-[0.1em] transition-colors duration-200 hover:bg-rosa"
                   href={categoryHref(category)}
                 >
                   {category.title}

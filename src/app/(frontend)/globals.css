@@ -45,7 +45,7 @@
   --breakpoint-2xl: 86rem;
   --font-mono: var(--font-geist-mono);
   --font-sans: var(--font-jost);
-  --font-serif: var(--font-bodoni);
+  --font-serif: var(--font-playfair);
 }
 
 @layer utilities {
@@ -89,12 +89,12 @@
 
 :root {
   /* Marca Coco Emilia */
-  --rosa: #fadbda;
-  --oliva: #c8c784;
-  --verde: #3b3c22;
+  --rosa: #f4cfd5;
+  --oliva: #c2cf98;
+  --verde: #111111;
   --blanco: #ffffff;
   --crema: #fbf6f4;
-  --rosa-suave: #fdf1f0;
+  --rosa-suave: #fbe9ec;
 
   --background: var(--blanco);
   --foreground: var(--verde);
@@ -107,7 +107,7 @@
   --secondary: var(--rosa);
   --secondary-foreground: var(--verde);
   --muted: var(--crema);
-  --muted-foreground: #57583d;
+  --muted-foreground: #222222;
   --accent: var(--rosa);
   --accent-foreground: var(--verde);
   --destructive: #b3261e;
@@ -434,5 +434,425 @@ html[data-intro='visto'] .intro {
 
   .intro-flor {
     display: none;
+  }
+}
+
+/* Franja de beneficios: entran en cadena y cada icono tiene su propio movimiento */
+.revelar.visible .beneficio {
+  animation: beneficio-entra 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 0.14s + 0.1s);
+}
+
+.revelar.visible .beneficio-aro {
+  animation: beneficio-aro 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i) * 0.14s + 0.1s);
+}
+
+.revelar.visible .beneficio-icono {
+  animation-duration: 2.6s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  animation-delay: calc(var(--i, 0) * 0.3s + 1s);
+}
+
+.revelar.visible .beneficio-escudo,
+.revelar.visible .beneficio-corazon,
+.revelar.visible .beneficio-paquete,
+.revelar.visible .beneficio-instagram,
+.revelar.visible .beneficio-reloj,
+.revelar.visible .beneficio-ubicacion {
+  animation-name: icono-latido;
+}
+
+@keyframes beneficio-entra {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes beneficio-aro {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+
+
+
+@keyframes icono-latido {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+/* Iconos dibujados: cada parte se mueve por su cuenta */
+.ic-rueda,
+.ic-lazo,
+.ic-estrella,
+.ic-moneda,
+.ic-confeti {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.revelar.visible .ic-camion {
+  animation: ic-bamboleo 0.5s ease-in-out infinite alternate;
+}
+
+.revelar.visible .ic-rueda {
+  animation: ic-gira 0.7s linear infinite;
+}
+
+.revelar.visible .ic-lineas {
+  stroke-dasharray: 3 4;
+  animation: ic-viento 0.7s linear infinite;
+}
+
+.revelar.visible .ic-tapa {
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+  animation: ic-tapa 2.4s ease-in-out infinite;
+}
+
+.revelar.visible .ic-lazo {
+  animation: ic-lazo 2.4s ease-in-out infinite;
+}
+
+.revelar.visible .ic-confeti {
+  opacity: 0;
+  animation: ic-confeti 2.4s ease-out infinite;
+}
+
+.revelar.visible .ic-confeti.c2 {
+  animation-delay: 0.1s;
+}
+
+.revelar.visible .ic-confeti.c3 {
+  animation-delay: 0.2s;
+}
+
+.revelar.visible .ic-estrella {
+  animation: ic-titila 1.8s ease-in-out infinite;
+}
+
+.revelar.visible .ic-estrella.e2 {
+  animation-delay: 0.45s;
+}
+
+.revelar.visible .ic-estrella.e3 {
+  animation-delay: 0.9s;
+}
+
+.revelar.visible .ic-estrella.e4 {
+  animation-delay: 1.3s;
+}
+
+.revelar.visible .ic-moneda {
+  animation: ic-moneda 1.6s ease-in-out infinite;
+}
+
+.revelar.visible .ic-flecha-a {
+  animation: ic-ida 1.6s ease-in-out infinite;
+}
+
+.revelar.visible .ic-flecha-b {
+  animation: ic-vuelta 1.6s ease-in-out infinite;
+}
+
+@keyframes ic-bamboleo {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1.2px);
+  }
+}
+
+@keyframes ic-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ic-viento {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+@keyframes ic-tapa {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  66% {
+    transform: translateY(-5px) rotate(-9deg);
+  }
+  80% {
+    transform: translateY(-1px) rotate(3deg);
+  }
+}
+
+@keyframes ic-lazo {
+  0%,
+  55%,
+  100% {
+    transform: scale(1);
+  }
+  66% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes ic-confeti {
+  0%,
+  58% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.5);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px) scale(1);
+  }
+}
+
+@keyframes ic-titila {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.7) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(20deg);
+  }
+}
+
+@keyframes ic-moneda {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes ic-ida {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateX(-3px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+}
+
+@keyframes ic-vuelta {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateX(3px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revelar.visible .ic-camion,
+  .revelar.visible .ic-rueda,
+  .revelar.visible .ic-lineas,
+  .revelar.visible .ic-tapa,
+  .revelar.visible .ic-lazo,
+  .revelar.visible .ic-confeti,
+  .revelar.visible .ic-estrella,
+  .revelar.visible .ic-moneda,
+  .revelar.visible .ic-flecha-a,
+  .revelar.visible .ic-flecha-b {
+    animation: none;
+  }
+
+  .revelar.visible .beneficio,
+  .revelar.visible .beneficio-aro,
+  .revelar.visible .beneficio-icono {
+    animation: none;
+  }
+}
+
+/* Tipografía más legible: texto un poco más grande, interlineado cómodo y títulos suaves */
+html {
+  font-size: 106.25%;
+}
+
+body {
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.005em;
+  font-weight: 500;
+}
+
+/* Cinta de mensajes: se desplaza sin fin y se detiene al pasar el mouse */
+.cinta-pista {
+  animation: cinta-mueve 38s linear infinite;
+}
+
+.cinta:hover .cinta-pista {
+  animation-play-state: paused;
+}
+
+@keyframes cinta-mueve {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinta-pista {
+    animation: none;
+  }
+}
+
+/* Portada gigante: el menú flota transparente encima de la foto */
+body:has([data-portada-completa]) header[data-cabecera] {
+  margin-bottom: calc(-1 * var(--alto-cabecera, 103px));
+}
+
+body:has([data-portada-completa]) header[data-cabecera]:not([data-solida]) {
+  background: transparent;
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Sin palabras huérfanas: los títulos se reparten parejo y los textos evitan dejar una sola palabra al final */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li,
+summary,
+figcaption,
+blockquote {
+  text-wrap: pretty;
+}
+
+/* Las respuestas son cortas: repartirlas parejo evita la palabra suelta */
+details p {
+  text-wrap: balance;
+}
+
+/* Rosa suave (como el del logo) para la barra y los botones, con letra negra */
+:root {
+  --boton: #e8a9ba;
+  --boton-hover: #df94a8;
+}
+
+.bg-verde,
+.bg-primary {
+  background-color: var(--boton) !important;
+  color: var(--verde) !important;
+}
+
+.bg-verde *,
+.bg-primary * {
+  color: inherit;
+}
+
+a.bg-verde:hover,
+button.bg-verde:hover,
+a.bg-primary:hover,
+button.bg-primary:hover {
+  background-color: var(--boton-hover) !important;
+}
+
+/* Animaciones de la página: suaves, y se apagan si la persona pide menos movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  /* Tarjetas y preguntas entran una detrás de otra cuando su sección aparece */
+  .revelar.visible :is(li, details) {
+    animation: entrada-subir 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .revelar.visible :is(li, details):nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .revelar.visible :is(li, details):nth-child(3) {
+    animation-delay: 0.24s;
+  }
+  .revelar.visible :is(li, details):nth-child(4) {
+    animation-delay: 0.36s;
+  }
+  .revelar.visible :is(li, details):nth-child(n + 5) {
+    animation-delay: 0.48s;
+  }
+
+  /* Los títulos suben un instante antes que el contenido */
+  .revelar.visible h2 {
+    animation: entrada-subir 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Botones y tarjetas se levantan al pasar el mouse */
+  article :is(a, button).rounded-full,
+  footer a {
+    transition:
+      translate 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+  article :is(a, button).rounded-full:hover,
+  footer a:hover {
+    translate: 0 -3px;
+  }
+
+  .revelar li,
+  .revelar details {
+    transition:
+      translate 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .revelar li:hover,
+  .revelar details:hover {
+    translate: 0 -4px;
+  }
+
+  /* Las florecitas giran muy despacio */
+  .flor {
+    animation: flor-gira 18s linear infinite;
+  }
+
+  details[open] > p {
+    animation: entrada-subir 0.4s ease backwards;
+  }
+}
+
+@keyframes flor-gira {
+  to {
+    rotate: 360deg;
   }
 }

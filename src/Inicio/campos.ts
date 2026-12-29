@@ -4,6 +4,11 @@ import { validarEnlace } from '@/utilities/enlaceSeguro'
 import { colorBotonField } from '@/utilities/estiloBoton'
 
 import { inicioDefaults as d } from './defaults'
+import { Beneficios } from './Beneficios'
+import { Cinta } from './Cinta'
+import { ComoComprar } from './ComoComprar'
+import { FotoProductos } from './FotoProductos'
+import { Preguntas } from './Preguntas'
 import { SeccionTexto } from './SeccionTexto'
 import { seccionesFijas } from './secciones'
 
@@ -63,6 +68,11 @@ export const camposInicio: Field[] = [
           }),
         ),
         SeccionTexto,
+        Beneficios,
+        Cinta,
+        ComoComprar,
+        FotoProductos,
+        Preguntas,
       ],
     },
     {

@@ -2,11 +2,10 @@ import type { Metadata } from 'next'
 
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
-import { Bodoni_Moda, Jost } from 'next/font/google'
+import { Jost, Playfair_Display } from 'next/font/google'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
-import { Intro, IntroScript } from '@/components/Intro'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
 import { Providers } from '@/providers'
@@ -18,26 +17,25 @@ import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
 
 const jost = Jost({ subsets: ['latin'], variable: '--font-jost', display: 'swap' })
-const bodoni = Bodoni_Moda({
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  variable: '--font-bodoni',
+  variable: '--font-playfair',
   display: 'swap',
   style: ['normal', 'italic'],
+  weight: ['400', '500', '600'],
 })
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()
 
   return (
-    <html className={cn(jost.variable, bodoni.variable, GeistMono.variable)} lang="es-GT" suppressHydrationWarning>
+    <html className={cn(jost.variable, playfair.variable, GeistMono.variable)} lang="es-GT" suppressHydrationWarning>
       <head>
         <InitTheme />
-        <IntroScript />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
       </head>
       <body suppressHydrationWarning>
-        <Intro />
         <Providers>
           <AdminBar
             adminBarProps={{

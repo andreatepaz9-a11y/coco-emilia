@@ -99,7 +99,7 @@ export default async function Page({ params: paramsPromise }: Args) {
           {/* Información: se queda a la vista al desplazarse en escritorio */}
           <div className="md:sticky md:top-32 md:self-start">
             {category && (
-              <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em]">{category.title}</p>
+              <p className="mb-3 text-[0.8125rem] font-medium uppercase tracking-[0.14em]">{category.title}</p>
             )}
             <h1 className="font-serif text-4xl leading-tight md:text-5xl">{product.title}</h1>
 
@@ -112,7 +112,7 @@ export default async function Page({ params: paramsPromise }: Args) {
                 </span>
               ) : null}
               {product.badge && (
-                <span className="bg-oliva px-3 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-verde">
+                <span className="bg-oliva px-3 py-1 text-xs font-medium uppercase tracking-[0.1em] text-verde">
                   {product.badge}
                 </span>
               )}
@@ -134,7 +134,7 @@ export default async function Page({ params: paramsPromise }: Args) {
             )}
 
             <a
-              className="mt-10 inline-flex h-12 w-full items-center justify-center rounded-full bg-primary px-8 text-xs font-medium uppercase tracking-[0.12em] text-primary-foreground transition-colors duration-200 hover:bg-primary/90 md:w-auto"
+              className="mt-10 inline-flex h-12 w-full items-center justify-center rounded-full bg-primary px-8 text-[0.8125rem] font-medium uppercase tracking-[0.1em] text-primary-foreground transition-colors duration-200 hover:bg-primary/90 md:w-auto"
               href={INSTAGRAM_URL}
               rel="noopener noreferrer"
               target="_blank"

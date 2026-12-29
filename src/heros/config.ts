@@ -113,6 +113,21 @@ export const hero: Field = {
         },
       },
     }),
+    {
+      name: 'estilo',
+      type: 'select',
+      label: 'Estilo de la portada',
+      defaultValue: 'arco',
+      options: [
+        { label: 'Limpio: texto a la izquierda y foto completa a la derecha', value: 'arco' },
+        { label: 'A todo el ancho: foto grande con el texto encima', value: 'ancho' },
+      ],
+      admin: {
+        condition: soloHome,
+        description:
+          'Con "A todo el ancho" se ven mejor las fotos horizontales. Puedes agregar más portadas abajo y cambian solas.',
+      },
+    },
     colorBotonField('verde', soloHome),
     {
       name: 'slides',
@@ -121,7 +136,6 @@ export const hero: Field = {
       labels: { singular: 'Portada', plural: 'Portadas' },
       maxRows: 5,
       admin: {
-        hidden: true,
         condition: soloHome,
         initCollapsed: true,
         description:

@@ -71,11 +71,13 @@ export const InstagramSection: React.FC = async () => {
     >
       <div className="container">
         <div className="mb-10 text-center md:mb-14">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em]">
+          <p className="mb-3 text-[0.8125rem] font-medium uppercase tracking-[0.14em]">
             {text(instagram.etiqueta, d.etiqueta)}
           </p>
           <h2 className="font-serif text-4xl md:text-5xl" id="instagram-titulo">
-            {text(instagram.titulo, d.titulo)}{' '}
+            {text(instagram.titulo, d.titulo)}
+            {/* Espacio de no separación: la cursiva nunca queda sola en una línea */}
+            {'\u00a0'}
             <em className="italic">{text(instagram.tituloCursiva, d.tituloCursiva)}</em>
           </h2>
           <p className="mt-4 text-base md:text-lg">

@@ -31,7 +31,7 @@ export const Pestanas: React.FC<{ grupos: Grupo[]; label: string }> = ({ grupos,
               aria-controls={`panel-${grupo.id}`}
               aria-selected={activo === grupo.id}
               className={cn(
-                'h-11 cursor-pointer rounded-full border border-verde px-6 text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-200',
+                'h-11 cursor-pointer rounded-full border border-verde px-6 text-[0.8125rem] font-medium uppercase tracking-[0.1em] transition-colors duration-200',
                 activo === grupo.id ? 'bg-rosa text-verde' : 'text-verde hover:bg-rosa/50',
               )}
               id={`pestana-${grupo.id}`}

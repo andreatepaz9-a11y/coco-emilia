@@ -4,7 +4,8 @@ import React from 'react'
 
 import { getInicio } from '@/utilities/getInicio'
 
-import { ProductGrid } from './ProductGrid'
+import { NovedadesRevista } from './NovedadesRevista'
+import { tarjetasDe } from './tarjetaProducto'
 
 export const NewArrivals: React.FC = async () => {
   const { novedades } = await getInicio()
@@ -32,21 +33,14 @@ export const NewArrivals: React.FC = async () => {
   return (
     <section
       aria-labelledby="novedades-titulo"
-      className="scroll-mt-20 border-t border-border py-16 md:py-28"
+      className="scroll-mt-20 py-16 md:py-24"
       id="novedades"
     >
-      <div className="container">
-        <div className="mb-12 text-center md:mb-16">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em]">
-            {novedades.etiqueta}
-          </p>
-          <h2 className="font-serif text-4xl md:text-5xl" id="novedades-titulo">
-            {novedades.titulo} <em className="italic">{novedades.tituloCursiva}</em>
-          </h2>
-        </div>
-
-        <ProductGrid compact products={docs} />
-      </div>
+      <NovedadesRevista
+        productos={tarjetasDe(docs)}
+        titulo={novedades.titulo}
+        tituloCursiva={novedades.tituloCursiva}
+      />
     </section>
   )
 }

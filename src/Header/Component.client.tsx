@@ -20,10 +20,10 @@ const isRosa = (color: string) => {
 type NavCategory = { href: string; id: number; title: string }
 
 const navLinkClass =
-  'relative py-2 text-xs font-medium uppercase tracking-[0.14em] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-verde after:transition-transform after:duration-300 hover:after:scale-x-100 motion-reduce:after:transition-none'
+  'relative py-2 text-xs font-medium uppercase tracking-[0.14em] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 motion-reduce:after:transition-none'
 
 const iconButtonClass =
-  'flex size-11 items-center justify-center transition-colors duration-200 hover:bg-rosa'
+  'flex size-11 items-center justify-center rounded-full transition-colors duration-200 hover:bg-rosa hover:text-verde'
 
 export const HeaderClient: React.FC<{
   categories: NavCategory[]
@@ -38,6 +38,8 @@ export const HeaderClient: React.FC<{
   const [tone, setTone] = useState<'blanco' | 'rosa'>('blanco')
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const headerRef = useRef<HTMLElement>(null)
+  // Sobre la portada gigante el menú es transparente; al bajar se vuelve sólido
+  const [bajado, setBajado] = useState(false)
   const pathname = usePathname()
 
   useEffect(() => {
@@ -47,6 +49,7 @@ export const HeaderClient: React.FC<{
       frame = 0
       const header = headerRef.current
       if (!header) return
+      setBajado(window.scrollY > 40)
       const y = header.getBoundingClientRect().bottom + 2
       const below = document
         .elementsFromPoint(window.innerWidth / 2, y)
@@ -106,6 +109,8 @@ export const HeaderClient: React.FC<{
         className={`sticky top-0 z-30 border-b border-border transition-colors duration-300 motion-reduce:transition-none ${
           tone === 'blanco' ? 'bg-background' : 'bg-rosa-suave'
         }`}
+        data-cabecera
+        data-solida={bajado || menuOpen ? '' : undefined}
         ref={headerRef}
       >
         <div className="container relative grid grid-cols-[1fr_auto_1fr] items-center py-2">

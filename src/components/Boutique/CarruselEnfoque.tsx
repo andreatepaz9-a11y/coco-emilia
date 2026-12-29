@@ -151,7 +151,7 @@ export const CarruselEnfoque: React.FC<{ tarjetas: TarjetaEnfoque[] }> = ({ tarj
                         </span>
                       )}
                       {t.etiqueta && (
-                        <span className="absolute left-3 top-3 rounded-md bg-rosa px-3 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-verde">
+                        <span className="absolute left-3 top-3 rounded-md bg-rosa px-3 py-1 text-xs font-medium uppercase tracking-[0.1em] text-verde">
                           {t.etiqueta}
                         </span>
                       )}
@@ -161,7 +161,7 @@ export const CarruselEnfoque: React.FC<{ tarjetas: TarjetaEnfoque[] }> = ({ tarj
                     </h3>
                   </div>
                   <div className="mt-2 rounded-xl bg-background/90 px-6 py-5 ring-1 ring-verde/10">
-                    <p className="mb-1.5 text-[0.6875rem] font-medium uppercase tracking-[0.18em] opacity-70">
+                    <p className="mb-1.5 text-xs font-medium uppercase tracking-[0.12em] opacity-70">
                       Ver colección →
                     </p>
                     {t.texto && <p className="text-sm leading-relaxed md:text-base">{t.texto}</p>}

@@ -6,8 +6,7 @@ import { categoryHref, getCategories } from '@/utilities/getCategories'
 import { getInicio } from '@/utilities/getInicio'
 import { getMediaUrl } from '@/utilities/getMediaUrl'
 
-import { CarruselEnfoque } from './CarruselEnfoque'
-import { Pestanas } from './Pestanas'
+import { CarruselColecciones } from './CarruselColecciones'
 
 type Tarjeta = {
   etiqueta: string
@@ -42,42 +41,22 @@ export const CategoryMosaic: React.FC = async () => {
 
   if (tarjetas.length === 0) return null
 
-  const nombres = Array.from(new Set(tarjetas.map((t) => t.grupo)))
-  const grupos = nombres.map((nombre, i) => ({
-    id: `g${i}`,
-    titulo: nombre,
-    contenido: (
-      <CarruselEnfoque
-        tarjetas={tarjetas
-          .filter((t) => t.grupo === nombre)
-          .map((t) => ({
-            alt: t.imagen?.alt || t.titulo,
-            etiqueta: t.etiqueta,
-            fondo: t.fondo,
-            href: t.href,
-            id: t.id,
-            src: t.imagen?.url ? getMediaUrl(t.imagen.url, t.imagen.updatedAt) : null,
-            texto: t.texto,
-            titulo: t.titulo,
-          }))}
-      />
-    ),
-  }))
-
   return (
-    <section aria-labelledby="categorias-titulo" className="scroll-mt-20 py-16 md:py-28" id="categorias">
-      <div className="container">
-        <div className="mb-10 text-center md:mb-12">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em]">
-            {colecciones.etiqueta}
-          </p>
-          <h2 className="font-serif text-4xl md:text-5xl" id="categorias-titulo">
-            {colecciones.titulo} <em className="italic">{colecciones.tituloCursiva}</em>
-          </h2>
-        </div>
+    <section aria-labelledby="categorias-titulo" className="scroll-mt-20 py-16 md:py-24" id="categorias">
+      <h2 className="mb-10 px-5 text-center font-serif text-3xl text-verde md:text-4xl" id="categorias-titulo">
+        {colecciones.titulo} <em className="italic">{colecciones.tituloCursiva}</em>
+      </h2>
 
-        <Pestanas grupos={grupos} label="Grupos de colecciones" />
-      </div>
+      <CarruselColecciones
+        tarjetas={tarjetas.map((t) => ({
+          alt: t.imagen?.alt || t.titulo,
+          etiqueta: t.etiqueta,
+          href: t.href,
+          id: t.id,
+          imagen: t.imagen?.url ? getMediaUrl(t.imagen.url, t.imagen.updatedAt) : null,
+          titulo: t.titulo,
+        }))}
+      />
     </section>
   )
 }

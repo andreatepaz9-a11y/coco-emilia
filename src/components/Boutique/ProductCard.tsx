@@ -101,7 +101,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         )}
 
         {badge && (
-          <span className="absolute left-3 top-3 bg-oliva px-3 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-verde">
+          <span className="absolute left-3 top-3 bg-oliva px-3 py-1 text-xs font-medium uppercase tracking-[0.1em] text-verde">
             {badge}
           </span>
         )}

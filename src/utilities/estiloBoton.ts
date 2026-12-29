@@ -3,7 +3,7 @@ import type { Field } from 'payload'
 export type ColorBoton = 'verde' | 'rosa' | 'borde' | 'blanco'
 
 const base =
-  'inline-flex h-12 items-center rounded-full text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-200 px-8'
+  'inline-flex h-12 items-center rounded-full text-[0.8125rem] font-medium uppercase tracking-[0.1em] transition-colors duration-200 px-8'
 
 const estilos: Record<ColorBoton, string> = {
   verde: `${base} bg-primary text-primary-foreground hover:bg-primary/90`,

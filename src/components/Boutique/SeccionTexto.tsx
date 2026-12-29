@@ -33,7 +33,7 @@ export const SeccionTexto: React.FC<{ datos: Datos }> = ({ datos }) => {
       >
         <div className={izquierda ? 'md:order-2' : undefined}>
           {etiqueta && (
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em]">{etiqueta}</p>
+            <p className="mb-3 text-[0.8125rem] font-medium uppercase tracking-[0.14em]">{etiqueta}</p>
           )}
           <h2 className="font-serif text-4xl leading-tight md:text-5xl" id={`${id}-titulo`}>
             {text(datos.titulo, d.titulo)} <em className="italic">{text(datos.tituloCursiva, d.tituloCursiva)}</em>

@@ -1,3 +1,8 @@
+import { BeneficiosSection } from '@/components/Boutique/BeneficiosSection'
+import { CintaSection } from '@/components/Boutique/CintaSection'
+import { ComoComprarSection } from '@/components/Boutique/ComoComprarSection'
+import { FotoProductosSection } from '@/components/Boutique/FotoProductosSection'
+import { PreguntasSection } from '@/components/Boutique/PreguntasSection'
 import { SeccionTexto } from '@/components/Boutique/SeccionTexto'
 import { Revelar } from '@/components/Boutique/Revelar'
 import type { Metadata } from 'next'
@@ -99,6 +104,16 @@ export default async function Page({ params: paramsPromise }: Args) {
           <Revelar key={seccion.id}>
             {seccion.blockType === 'seccionTexto' ? (
               <SeccionTexto datos={seccion} />
+            ) : seccion.blockType === 'cinta' ? (
+              <CintaSection datos={seccion} />
+            ) : seccion.blockType === 'comoComprar' ? (
+              <ComoComprarSection datos={seccion} />
+            ) : seccion.blockType === 'fotoProductos' ? (
+              <FotoProductosSection datos={seccion} />
+            ) : seccion.blockType === 'preguntas' ? (
+              <PreguntasSection datos={seccion} />
+            ) : seccion.blockType === 'beneficios' ? (
+              <BeneficiosSection datos={seccion} />
             ) : (
               fijas[seccion.blockType]
             )}

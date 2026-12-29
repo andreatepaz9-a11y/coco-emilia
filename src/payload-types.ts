@@ -218,6 +218,10 @@ export interface Page {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Con "A todo el ancho" se ven mejor las fotos horizontales. Puedes agregar más portadas abajo y cambian solas.
+     */
+    estilo?: ('arco' | 'ancho') | null;
     colorBoton?: ('verde' | 'rosa' | 'borde' | 'blanco') | null;
     /**
      * Si agregas más portadas, la de arriba y estas cambian solas cada pocos segundos, cada una con su foto, título y botón.
@@ -284,6 +288,102 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'seccionTexto';
+          }
+        | {
+            titulo?: string | null;
+            items?:
+              | {
+                  icono?:
+                    | (
+                        | 'camion'
+                        | 'regalo'
+                        | 'banco'
+                        | 'paquete'
+                        | 'instagram'
+                        | 'corazon'
+                        | 'reloj'
+                        | 'escudo'
+                        | 'chispas'
+                        | 'ubicacion'
+                      )
+                    | null;
+                  texto: string;
+                  /**
+                   * Ej: "Cotiza tu envío por Instagram".
+                   */
+                  detalle?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'beneficios';
+          }
+        | {
+            /**
+             * Se mueven de lado a lado, uno tras otro, en una franja delgada.
+             */
+            mensajes?:
+              | {
+                  texto: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cinta';
+          }
+        | {
+            titulo?: string | null;
+            tituloCursiva?: string | null;
+            /**
+             * Foto al lado de los pasos. Si no pones ninguna, los pasos ocupan todo el ancho.
+             */
+            imagen?: (number | null) | Media;
+            pasos?:
+              | {
+                  titulo: string;
+                  cursiva?: string | null;
+                  texto?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            botonTexto?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'comoComprar';
+          }
+        | {
+            /**
+             * Cada fila es media foto grande y media de productos. Los lados se alternan solos.
+             */
+            filas?:
+              | {
+                  titulo: string;
+                  tituloCursiva?: string | null;
+                  texto?: string | null;
+                  foto: number | Media;
+                  categorias: (number | Category)[];
+                  fondo?: ('rosa' | 'crema') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'fotoProductos';
+          }
+        | {
+            titulo?: string | null;
+            items?:
+              | {
+                  pregunta: string;
+                  respuesta: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'preguntas';
           }
       )[]
     | null;
@@ -459,7 +559,6 @@ export interface Media {
     };
     [k: string]: unknown;
   } | null;
-  _objectKey?: string | null;
   folder?: (number | null) | FolderInterface;
   updatedAt: string;
   createdAt: string;
@@ -1313,6 +1412,7 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               id?: T;
             };
+        estilo?: T;
         colorBoton?: T;
         slides?:
           | T
@@ -1368,6 +1468,82 @@ export interface PagesSelect<T extends boolean = true> {
               botonTexto?: T;
               botonEnlace?: T;
               colorBoton?: T;
+              id?: T;
+              blockName?: T;
+            };
+        beneficios?:
+          | T
+          | {
+              titulo?: T;
+              items?:
+                | T
+                | {
+                    icono?: T;
+                    texto?: T;
+                    detalle?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cinta?:
+          | T
+          | {
+              mensajes?:
+                | T
+                | {
+                    texto?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        comoComprar?:
+          | T
+          | {
+              titulo?: T;
+              tituloCursiva?: T;
+              imagen?: T;
+              pasos?:
+                | T
+                | {
+                    titulo?: T;
+                    cursiva?: T;
+                    texto?: T;
+                    id?: T;
+                  };
+              botonTexto?: T;
+              id?: T;
+              blockName?: T;
+            };
+        fotoProductos?:
+          | T
+          | {
+              filas?:
+                | T
+                | {
+                    titulo?: T;
+                    tituloCursiva?: T;
+                    texto?: T;
+                    foto?: T;
+                    categorias?: T;
+                    fondo?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        preguntas?:
+          | T
+          | {
+              titulo?: T;
+              items?:
+                | T
+                | {
+                    pregunta?: T;
+                    respuesta?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -1590,7 +1766,6 @@ export interface ProductsSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
-  _objectKey?: T;
   folder?: T;
   updatedAt?: T;
   createdAt?: T;

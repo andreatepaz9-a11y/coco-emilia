@@ -14,12 +14,12 @@ export const AboutSection: React.FC = async () => {
   return (
     <section
       aria-labelledby="historia-titulo"
-      className="scroll-mt-20 bg-crema py-20 md:py-32"
+      className="scroll-mt-20 bg-rosa-suave py-20 md:py-28"
       id="historia"
     >
       <div className="container">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em]">
+          <p className="mb-3 text-[0.8125rem] font-medium uppercase tracking-[0.14em]">
             {historia.etiqueta}
           </p>
           <h2 className="font-serif text-4xl leading-tight md:text-5xl" id="historia-titulo">
