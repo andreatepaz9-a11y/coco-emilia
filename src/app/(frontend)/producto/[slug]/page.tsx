@@ -41,7 +41,10 @@ const queryProduct = cache(async (slug: string) => {
 const optionPills = (items: string[]) => (
   <ul className="flex flex-wrap gap-2">
     {items.map((item) => (
-      <li className="rounded-full border border-input px-3.5 py-1 text-sm md:px-4 md:py-2" key={item}>
+      <li
+        className="flex h-10 min-w-10 items-center justify-center rounded-full border border-input px-2 text-sm"
+        key={item}
+      >
         {item}
       </li>
     ))}
