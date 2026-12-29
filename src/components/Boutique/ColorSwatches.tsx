@@ -11,7 +11,7 @@ type Props = {
   /** Color seleccionado (si se pasa onSelect, los circulitos se vuelven seleccionables) */
   selected?: string | null
   onSelect?: (color: string) => void
-  /** Colores agotados: con una diagonal y la palabra "Agotado", pero se pueden elegir */
+  /** Colores agotados: con una diagonal en el círculo, pero se pueden elegir */
   soldOut?: string[]
   className?: string
 }
@@ -94,13 +94,8 @@ export const ColorSwatches: React.FC<Props> = ({
         const content = (
           <>
             <Dot large name={color} selected={active} soldOut={out} />
-            {out ? (
-              <span>
-                <span className="sr-only">{color}, </span>Agotado
-              </span>
-            ) : (
-              color
-            )}
+            {color}
+            {out && <span className="sr-only">, agotado</span>}
           </>
         )
 
