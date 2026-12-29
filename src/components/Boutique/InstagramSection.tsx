@@ -121,14 +121,6 @@ export const InstagramSection: React.FC = async () => {
                 >
                   <InstagramIcon className="size-8 text-white" />
                 </span>
-                {/* En el celular no hay "pasar el mouse": la etiqueta dice a dónde lleva */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-2 mx-auto flex w-max items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[0.6875rem] font-medium text-black shadow-sm md:hidden"
-                >
-                  <InstagramIcon className="size-3.5" />
-                  Ver en Instagram
-                </span>
               </a>
             </li>
           ))}
