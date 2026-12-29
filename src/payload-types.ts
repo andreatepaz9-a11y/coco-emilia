@@ -234,6 +234,10 @@ export interface Category {
    * Sale debajo de la foto en el carrusel de colecciones del inicio.
    */
   descripcion?: string | null;
+  /**
+   * Márcalo si la colección todavía no está lista: se anuncia como "Próximamente" y no muestra productos.
+   */
+  proximamente?: boolean | null;
   group?: ('ropa' | 'kids' | 'accesorios') | null;
   /**
    * Más bajo aparece primero dentro de su grupo.
@@ -1428,6 +1432,7 @@ export interface CategoriesSelect<T extends boolean = true> {
   title?: T;
   image?: T;
   descripcion?: T;
+  proximamente?: T;
   group?: T;
   order?: T;
   generateSlug?: T;

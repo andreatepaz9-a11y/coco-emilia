@@ -45,6 +45,16 @@ export const Categories: CollectionConfig = {
       admin: { description: 'Sale debajo de la foto en el carrusel de colecciones del inicio.' },
     },
     {
+      name: 'proximamente',
+      type: 'checkbox',
+      label: 'Próximamente',
+      defaultValue: false,
+      admin: {
+        description:
+          'Márcalo si la colección todavía no está lista: se anuncia como "Próximamente" y no muestra productos.',
+      },
+    },
+    {
       name: 'group',
       type: 'select',
       label: 'Grupo',

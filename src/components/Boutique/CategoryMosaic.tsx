@@ -23,7 +23,7 @@ export const CategoryMosaic: React.FC = async () => {
   const [docs, { colecciones }] = await Promise.all([getCategories(), getInicio()])
 
   const deCategorias: Tarjeta[] = docs.map((category, i) => ({
-    etiqueta: '',
+    etiqueta: category.proximamente ? 'Próximamente' : '',
     fondo: i % 2 === 0 ? 'rosa' : 'crema',
     grupo:
       colecciones.nombresGrupos[category.group ?? ''] ||

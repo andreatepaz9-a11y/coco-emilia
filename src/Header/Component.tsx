@@ -30,6 +30,7 @@ export async function Header() {
         id: category.id,
         title: category.title,
         imagen: fotoDe(category.image),
+        proximamente: Boolean(category.proximamente),
       }))}
     />
   )

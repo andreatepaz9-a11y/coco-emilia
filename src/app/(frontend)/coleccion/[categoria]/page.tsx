@@ -21,7 +21,9 @@ const getCategory = async (slug: string) => {
     pagination: false,
     where: { slug: { equals: slug } },
   })
-  return docs[0] ? { id: docs[0].id, name: docs[0].title } : null
+  return docs[0]
+    ? { id: docs[0].id, name: docs[0].title, comingSoon: Boolean(docs[0].proximamente) }
+    : null
 }
 
 export async function generateStaticParams() {
@@ -59,7 +61,24 @@ export default async function Page({ params: paramsPromise }: Args) {
         <h1 className="font-serif text-4xl md:text-5xl">{category.name}</h1>
       </header>
 
-      {docs.length > 0 ? (
+      {category.comingSoon ? (
+        <div className="mx-auto max-w-xl text-center">
+          <p className="font-serif text-3xl md:text-4xl">Próximamente</p>
+          <p className="mt-3 text-base leading-relaxed">
+            Estamos preparando esta colección. Síguenos en Instagram{' '}
+            <a
+              className="font-medium underline underline-offset-4 hover:no-underline"
+              href={INSTAGRAM_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              @{INSTAGRAM_HANDLE}
+              <span className="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>{' '}
+            para verla primero.
+          </p>
+        </div>
+      ) : docs.length > 0 ? (
         <ProductGrid products={docs} />
       ) : (
         <div className="mx-auto max-w-xl text-center">
