@@ -1,3 +1,5 @@
+import configPromise from '@payload-config'
+import { getPayload } from 'payload'
 import React from 'react'
 
 import { categoryGroups } from '@/collections/categoryGroups'
@@ -35,9 +37,38 @@ export const CategoryMosaic: React.FC = async () => {
     texto: category.descripcion?.trim() || '',
     titulo: category.title,
   }))
+  // Si una tarjeta del inicio se llama igual que una categoría (ej. "Ofertas"), toma de ella la
+  // foto, el enlace y el "Próximamente", aunque la categoría no tenga grupo
+  const nombre = (texto: string) => texto.trim().toLowerCase()
+  const payload = await getPayload({ config: configPromise })
+  const { docs: todas } = await payload.find({
+    collection: 'categories',
+    depth: 1,
+    limit: 100,
+    pagination: false,
+  })
+  const propias: Tarjeta[] = colecciones.tarjetas.map((tarjeta) => {
+    const category = todas.find((c) => nombre(c.title) === nombre(tarjeta.titulo))
+    if (!category) return tarjeta
+    return {
+      ...tarjeta,
+      etiqueta: category.proximamente
+        ? 'Próximamente'
+        : tarjeta.etiqueta === 'Próximamente'
+          ? ''
+          : tarjeta.etiqueta,
+      href: categoryHref(category),
+      imagen: typeof category.image === 'object' && category.image ? category.image : tarjeta.imagen,
+    }
+  })
+
+  // Las tarjetas propias (ej. Ofertas) van primero, y su categoría no se repite
   const tarjetas: Tarjeta[] = colecciones.manual
-    ? colecciones.tarjetas
-    : [...colecciones.tarjetas, ...deCategorias] // las tarjetas propias (ej. Ofertas) van primero
+    ? propias
+    : [
+        ...propias,
+        ...deCategorias.filter((c) => !propias.some((p) => nombre(p.titulo) === nombre(c.titulo))),
+      ]
 
   if (tarjetas.length === 0) return null
 
