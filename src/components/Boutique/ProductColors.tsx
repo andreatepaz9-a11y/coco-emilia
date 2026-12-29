@@ -348,7 +348,7 @@ export const OrderButton: React.FC<{ soldOut?: boolean; soldOutColors?: string[]
       </a>
       <p aria-live="polite" className="mt-3 text-center text-xs text-muted-foreground md:text-sm">
         {soldOut
-          ? 'Escríbenos y te avisamos.'
+          ? 'Agotado'
           : 'Escríbenos y dinos el nombre del producto, el color y la talla.'}
       </p>
     </>

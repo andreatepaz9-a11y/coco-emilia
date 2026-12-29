@@ -11,24 +11,23 @@ type Props = {
   /** Color seleccionado (si se pasa onSelect, los circulitos se vuelven seleccionables) */
   selected?: string | null
   onSelect?: (color: string) => void
-  /** Colores agotados: se ven tachados, pero se pueden elegir para preguntar */
+  /** Colores agotados: se ven igual, se anuncian como agotados a lectores de pantalla */
   soldOut?: string[]
   className?: string
 }
 
-const Dot: React.FC<{
-  name: string
-  large?: boolean
-  selected?: boolean
-  soldOut?: boolean
-}> = ({ name, large, selected, soldOut }) => {
+const Dot: React.FC<{ name: string; large?: boolean; selected?: boolean }> = ({
+  name,
+  large,
+  selected,
+}) => {
   const background = getSwatchBackground(name)
 
   return (
     <span
       aria-hidden="true"
       className={cn(
-        'relative inline-block shrink-0 rounded-full border',
+        'inline-block shrink-0 rounded-full border',
         large ? 'size-5' : 'size-4',
         // Los colores muy claros (blanco, crema) necesitan borde visible; si no se reconoce, punteado
         background ? 'border-verde/40' : 'border-dashed border-verde/60',
@@ -36,12 +35,7 @@ const Dot: React.FC<{
         selected && 'ring-2 ring-verde ring-offset-2',
       )}
       style={background ? { background } : undefined}
-    >
-      {soldOut && (
-        // Raya cruzada, con borde blanco para que se vea sobre colores oscuros
-        <span className="absolute -left-1 top-1/2 h-[3px] w-[calc(100%+0.5rem)] -translate-y-1/2 -rotate-45 rounded-full border-y border-white bg-[#141414]" />
-      )}
-    </span>
+    />
   )
 }
 
@@ -79,7 +73,7 @@ export const ColorSwatches: React.FC<Props> = ({
                   title={color}
                   type="button"
                 >
-                  <Dot name={color} selected={active} soldOut={out} />
+                  <Dot name={color} selected={active} />
                 </button>
               ) : (
                 <span className="flex size-6 items-center justify-center" title={color}>
@@ -93,8 +87,8 @@ export const ColorSwatches: React.FC<Props> = ({
 
         const content = (
           <>
-            <Dot large name={color} selected={active} soldOut={out} />
-            <span className={cn(out && 'text-muted-foreground line-through')}>{color}</span>
+            <Dot large name={color} selected={active} />
+            {color}
             {out && <span className="sr-only">, agotado</span>}
           </>
         )
