@@ -24,16 +24,22 @@ export const generateMeta = async (args: {
 }): Promise<Metadata> => {
   const { doc } = args
 
-  const ogImage = getImageURL(doc?.meta?.image)
+  // El inicio se comparte siempre con el logo
+  const ogImage = getImageURL(doc?.slug === 'home' ? null : doc?.meta?.image)
+
+  // Igual que el título: se ignora la descripción en inglés de la plantilla
+  const descripcion = doc?.meta?.description?.includes('built with Payload')
+    ? undefined
+    : doc?.meta?.description || undefined
 
   // Ignora el título de la plantilla que quedó guardado en algunas páginas
   const propio = doc?.meta?.title?.replace(/\|?\s*Payload Website Template/g, '').trim()
   const title = propio && propio !== 'Coco Emilia' ? `${propio} | Coco Emilia` : 'Coco Emilia'
 
   return {
-    description: doc?.meta?.description,
+    ...(descripcion ? { description: descripcion } : {}),
     openGraph: mergeOpenGraph({
-      description: doc?.meta?.description || '',
+      ...(descripcion ? { description: descripcion } : {}),
       images: ogImage
         ? [
             {

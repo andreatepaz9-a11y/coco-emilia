@@ -56,7 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
 export const metadata: Metadata = {
   title: 'Coco Emilia',
-  description: 'Moda y accesorios con envíos a toda Guatemala. Haz tu pedido por Instagram.',
+  description: 'Moda y accesorios con envíos a toda Guatemala. Haz tu pedido por Instagram o contáctanos por WhatsApp.',
   metadataBase: new URL(getServerSideURL()),
   openGraph: mergeOpenGraph(),
   twitter: {

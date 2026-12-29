@@ -3,7 +3,7 @@ import { getServerSideURL } from './getURL'
 
 const defaultOpenGraph: Metadata['openGraph'] = {
   type: 'website',
-  description: 'Moda y accesorios con envíos a toda Guatemala. Haz tu pedido por Instagram.',
+  description: 'Moda y accesorios con envíos a toda Guatemala. Haz tu pedido por Instagram o contáctanos por WhatsApp.',
   images: [
     {
       url: `${getServerSideURL()}/brand/compartir.jpg`,

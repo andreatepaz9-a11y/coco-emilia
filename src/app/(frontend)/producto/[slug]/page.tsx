@@ -17,6 +17,7 @@ import {
 import { IconoCamion } from '@/components/Boutique/IconosAnimados'
 import { imageUrl } from '@/components/Boutique/ProductGrid'
 import { assignPhotoColors } from '@/utilities/colorSwatches'
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { isSoldOut } from '@/utilities/soldOut'
 
 type Args = {
@@ -170,8 +171,17 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const { slug } = await paramsPromise
   const product = await queryProduct(decodeURIComponent(slug))
   if (!product) return { title: 'Producto | Coco Emilia' }
+  const title = `${product.title} | Coco Emilia`
+  const description = `${formatPrice(product.price)} · Haz tu pedido por Instagram o contáctanos por WhatsApp.`
+  // Al enviar el enlace sale la foto del producto; si no tiene, el logo
+  const foto = imageUrl(product.images?.[0]?.image)
+  const images = foto
+    ? [{ url: `/_next/image?url=${encodeURIComponent(foto)}&w=640&q=90` }]
+    : undefined
   return {
-    title: `${product.title} | Coco Emilia`,
-    description: product.description ?? undefined,
+    title,
+    description,
+    openGraph: mergeOpenGraph({ title, description, images }),
+    twitter: { card: 'summary_large_image', title, description, images },
   }
 }

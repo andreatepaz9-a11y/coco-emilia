@@ -8,6 +8,7 @@ import React from 'react'
 
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '@/utilities/instagram'
 import { ProductGrid } from '@/components/Boutique/ProductGrid'
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
 type Args = {
   params: Promise<{ categoria: string }>
@@ -114,5 +115,7 @@ export default async function Page({ params: paramsPromise }: Args) {
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { categoria } = await paramsPromise
   const category = await getCategory(categoria)
-  return { title: category ? `${category.name} | Coco Emilia` : 'Colección | Coco Emilia' }
+  const title = category ? `${category.name} | Coco Emilia` : 'Colección | Coco Emilia'
+  const description = 'Moda y accesorios con envíos a toda Guatemala. Haz tu pedido por Instagram o contáctanos por WhatsApp.'
+  return { title, description, openGraph: mergeOpenGraph({ title, description }) }
 }
