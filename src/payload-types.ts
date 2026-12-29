@@ -186,7 +186,10 @@ export interface Product {
    * Escribe una talla y presiona Enter. Ej.: 5, 6, 7 o S, M, L
    */
   sizes?: string[] | null;
-  badge?: ('Nuevo' | 'Oferta') | null;
+  /**
+   * Con "Agotado", la tienda ofrece preguntar si vuelve.
+   */
+  badge?: ('Nuevo' | 'Oferta' | 'Agotado') | null;
   /**
    * La primera es la principal. Marca el color de cada foto para que cambie al elegir ese color; si no lo marcas y tienes tantas fotos como colores, se asume que van en el mismo orden que los colores.
    */

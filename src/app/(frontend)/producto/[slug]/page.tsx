@@ -45,6 +45,7 @@ export default async function Page({ params: paramsPromise }: Args) {
   if (!product) notFound()
 
   const category = typeof product.category === 'object' ? product.category : null
+  const soldOut = product.badge === 'Agotado'
   const photos: ProductPhoto[] = assignPhotoColors(
     (product.images ?? []).map((item) => ({
       color: item.color,
@@ -110,7 +111,9 @@ export default async function Page({ params: paramsPromise }: Args) {
                 </span>
               ) : null}
               {product.badge && (
-                <span className="rounded-full bg-rosa-suave px-3 py-1 text-xs font-medium uppercase tracking-[0.1em] text-verde">
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-medium uppercase tracking-[0.1em] ${soldOut ? 'bg-[#141414] text-white' : 'bg-rosa-suave text-verde'}`}
+                >
                   {product.badge}
                 </span>
               )}
@@ -131,7 +134,7 @@ export default async function Page({ params: paramsPromise }: Args) {
               )}
 
               {product.sizes && product.sizes.length > 0 && (
-                <SizeOptions photos={photos} sizes={product.sizes} />
+                <SizeOptions photos={photos} sizes={product.sizes} soldOut={soldOut} />
               )}
             </div>
 
@@ -142,11 +145,13 @@ export default async function Page({ params: paramsPromise }: Args) {
               target="_blank"
             >
               <Instagram aria-hidden="true" className="size-4" />
-              Pedir por Instagram
+              {soldOut ? 'Preguntar si vuelve' : 'Pedir por Instagram'}
               <span className="sr-only"> (se abre en una pestaña nueva)</span>
             </a>
             <p className="mt-3 text-center text-xs text-muted-foreground md:text-sm">
-              Escríbenos y dinos el nombre del producto, el color y la talla.
+              {soldOut
+                ? 'Escríbenos y te avisamos.'
+                : 'Escríbenos y dinos el nombre del producto, el color y la talla.'}
             </p>
 
             {/* El mismo camioncito animado del inicio */}

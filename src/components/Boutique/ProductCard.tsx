@@ -14,7 +14,7 @@ export type ProductCardProps = {
   image: string
   imageAlt: string
   hoverImage?: string
-  badge?: 'Nuevo' | 'Oferta'
+  badge?: 'Nuevo' | 'Oferta' | 'Agotado'
   /** Ej.: ["5", "6", "7"] o ["S", "M", "L"] */
   sizes?: string[]
   /** Versión reducida: sin botón */
@@ -47,6 +47,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         alt={imageAlt}
         className={cn(
           'object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none',
+          badge === 'Agotado' && 'opacity-60',
           hoverImage && 'group-hover:opacity-0 group-focus-within:opacity-0',
         )}
         fill
@@ -67,7 +68,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       )}
 
       {badge && (
-        <span className="absolute left-2 top-2 rounded-full bg-white/95 px-3 py-1 text-[0.625rem] font-medium uppercase tracking-[0.1em] text-verde">
+        <span
+          className={cn(
+            'absolute left-2 top-2 rounded-full px-3 py-1 text-[0.625rem] font-medium uppercase tracking-[0.1em]',
+            badge === 'Agotado' ? 'bg-[#141414] text-white' : 'bg-white/95 text-verde',
+          )}
+        >
           {badge}
         </span>
       )}
@@ -83,7 +89,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         name
       )}
     </h3>
-    <p className="mt-0.5 flex items-baseline justify-center gap-2 text-sm tabular-nums">
+    <p
+      className={cn(
+        'mt-0.5 flex items-baseline justify-center gap-2 text-sm tabular-nums',
+        badge === 'Agotado' && 'text-muted-foreground',
+      )}
+    >
       <span>{formatPrice(price)}</span>
       {compareAtPrice && (
         <span className="text-muted-foreground line-through">
@@ -93,7 +104,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       )}
     </p>
 
-      {!compact && sizes && sizes.length > 0 && (
+      {!compact && badge !== 'Agotado' && sizes && sizes.length > 0 && (
         <p className="mt-0.5 text-xs text-muted-foreground">
           {sizes.length === 1 ? `Talla ${sizes[0]}` : `Tallas ${formatList(sizes)}`}
         </p>

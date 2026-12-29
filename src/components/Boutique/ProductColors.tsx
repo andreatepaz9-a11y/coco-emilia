@@ -257,10 +257,12 @@ export const ColorPicker: React.FC<{ colors: string[] }> = ({ colors }) => {
 }
 
 /** Tallas del color elegido; sin color elegido (o sin tallas propias), todas las del producto */
-export const SizeOptions: React.FC<{ sizes: string[]; photos: ProductPhoto[] }> = ({
-  sizes,
-  photos,
-}) => {
+export const SizeOptions: React.FC<{
+  sizes: string[]
+  photos: ProductPhoto[]
+  /** Producto agotado: las tallas se muestran tachadas */
+  soldOut?: boolean
+}> = ({ sizes, photos, soldOut }) => {
   const { selected } = useColor()
 
   const own = selected
@@ -277,13 +279,22 @@ export const SizeOptions: React.FC<{ sizes: string[]; photos: ProductPhoto[] }> 
   return (
     <div className="mt-4 md:mt-6">
       <h2 aria-live="polite" className="mb-3 text-xs font-medium uppercase tracking-[0.18em]">
-        {visible.length === 1 ? 'Talla disponible' : 'Tallas disponibles'}
-        {own.length > 0 && ` en ${selected}`}
+        {soldOut ? (
+          'Tallas'
+        ) : (
+          <>
+            {visible.length === 1 ? 'Talla disponible' : 'Tallas disponibles'}
+            {own.length > 0 && ` en ${selected}`}
+          </>
+        )}
       </h2>
       <ul className="flex flex-wrap gap-2">
         {visible.map((size) => (
           <li
-            className="flex h-10 min-w-10 items-center justify-center rounded-full border border-input px-2 text-sm"
+            className={cn(
+              'flex h-10 min-w-10 items-center justify-center rounded-full border border-input px-2 text-sm',
+              soldOut && 'text-muted-foreground line-through',
+            )}
             key={size}
           >
             {size}

@@ -95,7 +95,9 @@ export const Products: CollectionConfig = {
       options: [
         { label: 'Nuevo', value: 'Nuevo' },
         { label: 'Oferta', value: 'Oferta' },
+        { label: 'Agotado', value: 'Agotado' },
       ],
+      admin: { description: 'Con "Agotado", la tienda ofrece preguntar si vuelve.' },
     },
     {
       name: 'images',
