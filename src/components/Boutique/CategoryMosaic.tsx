@@ -62,13 +62,16 @@ export const CategoryMosaic: React.FC = async () => {
     }
   })
 
-  // Las tarjetas propias (ej. Ofertas) van primero, y su categoría no se repite
+  // Manda el número de "Orden" de cada categoría. Las tarjetas propias sin categoría van primero,
+  // y la categoría que ya tiene tarjeta no se repite
+  const orden = (tarjeta: Tarjeta) =>
+    todas.find((c) => nombre(c.title) === nombre(tarjeta.titulo))?.order ?? -1
   const tarjetas: Tarjeta[] = colecciones.manual
     ? propias
     : [
         ...propias,
         ...deCategorias.filter((c) => !propias.some((p) => nombre(p.titulo) === nombre(c.titulo))),
-      ]
+      ].sort((a, b) => orden(a) - orden(b))
 
   if (tarjetas.length === 0) return null
 
